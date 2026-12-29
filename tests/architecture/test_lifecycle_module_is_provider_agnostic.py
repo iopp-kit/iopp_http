@@ -16,7 +16,7 @@ def _imported_modules(module_path: Path) -> set[str]:
 
 
 def test_lifecycle_module_with_import_scan_reports_provider_agnostic() -> None:
-    package_root = Path(__file__).resolve().parents[2] / "src" / "iopp" / "lifecycle"
+    package_root = Path(__file__).resolve().parents[2] / "src" / "iopp_http" / "lifecycle"
 
     imported_modules = set()
     for module_path in package_root.glob("*.py"):

@@ -1,6 +1,6 @@
 # Kit layout: transport vs integration
 
-**`iopp_http`** ships shared code for HTTP and message-style provider integrations (transport, replication, direction helpers, contracts, lifecycle, policy, crosswalk, and related mechanisms). **`iopp_django`** adds Django ORM, admin, and HTTP bridges. You write **vendor-specific** `api/client`, `api/mapping`, direction use cases, and `domain/` in your Django app or provider package, importing `iopp_http` and `iopp_django`.
+**`iopp_core`** publishes IOPP direction rules. **`iopp_http`** ships shared code for HTTP and message-style provider integrations (transport, replication, direction helpers, contracts, lifecycle, policy, crosswalk, and related mechanisms). Flow kits (`iopp_wasapi`, `iopp_alac`, `iopp_hap`, `iopp_mdns`, `iopp_rtsp`, `iopp_rtp`, `iopp_ntp`) publish one carrier protocol each. **`iopp_ap`** binds those kits for AirPlay products. Adapters live in the product. **`iopp_django`** adds Django ORM, admin, and HTTP bridges. You write **vendor-specific** `api/client`, `api/mapping`, direction use cases, and `domain/` in your Django app or provider package, importing `iopp_http` and `iopp_django`.
 
 Public imports stay short (`iopp_http.transport`, `iopp_http.models`, `iopp_http.state.inbox`, `iopp_http.receive`, and the other blueprint modules). [`__init__.py`](../src/iopp_http/__init__.py) registers facades via `install_kit_public_facades()` for every blueprint module except **`iopp_http.transport`**, which is the native package at `src/iopp_http/transport/`.
 

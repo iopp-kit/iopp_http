@@ -1,9 +1,9 @@
 from __future__ import annotations
 
-from hashlib import sha256
 from uuid import UUID
+
+from iopp_http.core_rules import derive_idempotency_key as core_derive_idempotency_key
 
 
 def derive_idempotency_key(entry_id: UUID) -> str:
-    digest = sha256(entry_id.hex.encode("ascii")).hexdigest()
-    return f"iopp-{digest}"
+    return core_derive_idempotency_key(entry_id)

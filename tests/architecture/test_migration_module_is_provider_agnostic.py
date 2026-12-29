@@ -5,7 +5,7 @@ from pathlib import Path
 
 
 def test_migration_module_with_provider_packages_absent_complies_rule() -> None:
-    migration_dir = Path(__file__).resolve().parents[2] / "src" / "iopp" / "migration"
+    migration_dir = Path(__file__).resolve().parents[2] / "src" / "iopp_http" / "migration"
     for path in migration_dir.glob("*.py"):
         tree = ast.parse(path.read_text(encoding="utf-8"))
         for node in ast.walk(tree):

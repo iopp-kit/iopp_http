@@ -2,7 +2,7 @@
 
 Canonical terms for the **`iopp_http`** kit and generated provider integrations. One word per concept; prefer these names in specs, code, and runbooks.
 
-**IOPP** names the shared direction taxonomy (Inbound | Outbound & Pull | Push). **`iopp_http`** is the Python package for HTTP and **discrete message** integrations in this repo.
+**IOPP** names the shared direction taxonomy (Inbound | Outbound & Pull | Push). Direction, gating, and idempotency rules live in **`iopp_core`**. **`iopp_http`** is the Python package for HTTP and **discrete message** integrations in this repo. Flow protocol kits publish carrier contracts; adapters import those kits.
 
 For how concepts are grouped (layers, directions, folders), see [taxonomy.md](taxonomy.md).
 

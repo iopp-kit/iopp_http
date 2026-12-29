@@ -20,7 +20,7 @@ def _resolve_workspace() -> Path:
     if github_workspace:
         return Path(github_workspace)
     monorepo_root = _PKG_ROOT.parent.parent
-    iopp_pkg = monorepo_root / "packages" / "iopp"
+    iopp_pkg = monorepo_root / "packages" / "iopp_http"
     if (monorepo_root / "pyproject.toml").is_file() and iopp_pkg.is_dir():
         return monorepo_root
     return _PKG_ROOT
@@ -37,9 +37,9 @@ def main() -> None:
     package_directory = os.environ.get("PACKAGE_DIRECTORY", "")
     uv_package = os.environ.get("UV_PACKAGE", "")
     if not package_directory:
-        if (workspace / "packages" / "iopp").is_dir():
-            package_directory = "packages/iopp"
-            uv_package = uv_package or "iopp"
+        if (workspace / "packages" / "iopp_http").is_dir():
+            package_directory = "packages/iopp_http"
+            uv_package = uv_package or "iopp-http"
         else:
             package_directory = "."
             uv_package = ""
