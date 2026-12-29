@@ -8,7 +8,7 @@ See `manifest.py`: **{{ lifecycle }}** lifecycle; directions: {{ directions | jo
 
 ## Kit mechanisms (do not reimplement here)
 
-- **HTTP transport** — `iopp.transport` (timeouts, retries, single httpx2 import site)
+- **HTTP transport** — `iopp_http.transport` (timeouts, retries, single httpx2 import site)
 {% if 'push' in directions %}
 - **Reliable write outbox** — kit outbox feature (at-least-once outbound); do not reuse for polled
   serve endpoints
@@ -17,17 +17,17 @@ See `manifest.py`: **{{ lifecycle }}** lifecycle; directions: {{ directions | jo
 {% endif %}
 - **Webhook inbox** — kit inbox feature (idempotent receive)
 {% if receive_mechanisms %}
-- **Alternate receive** — `iopp.receive.channels` for {% if "file_drop" in receive_mechanisms %}file drops (`api/inbound/receive/file_drops/`){% endif %}{% if "file_drop" in receive_mechanisms and "stream" in receive_mechanisms %} and {% endif %}{% if "stream" in receive_mechanisms %}streams (`api/inbound/receive/streams/`){% endif %}; see `packages/iopp/docs/receive-channels.md`
+- **Alternate receive** — `iopp_http.receive.channels` for {% if "file_drop" in receive_mechanisms %}file drops (`api/inbound/receive/file_drops/`){% endif %}{% if "file_drop" in receive_mechanisms and "event_bus" in receive_mechanisms %} and {% endif %}{% if "event_bus" in receive_mechanisms %}event_bus intake (`api/inbound/receive/event_bus/`){% endif %}; see `packages/iopp_http/docs/receive-channels.md`
 {% endif %}
 - **Incremental pull bookmarks** — kit bookmark store for pull cursors
 {% if 'serve' in directions %}
-- **Outbound serve** — `iopp.serve` contracts for provider-initiated reads (`api/outbound/serve/`);
-  keep provider-initiated reads separate from push — see `packages/iopp/docs/serve.md`
+- **Outbound serve** — `iopp_http.serve` contracts for provider-initiated reads (`api/outbound/serve/`);
+  keep provider-initiated reads separate from push — see `packages/iopp_http/docs/serve.md`
 {% endif %}
 - **Model history / erasure hooks** — keep provider-specific erasure behavior in
-  `domain/erasure.py`; wire it to `iopp.history` from the composition root
+  `domain/erasure.py`; wire it to `iopp_http.history` from the composition root
 {% if lifecycle == "migrating" %}
-- **Migration orchestration** — `iopp.migration` (`select_read_route()`, `run_parity()`, `evaluate_cutover()`, `evaluate_rollback()`)
+- **Migration orchestration** — `iopp_http.migration` (`select_read_route()`, `run_parity()`, `evaluate_cutover()`, `evaluate_rollback()`)
 {% endif %}
 
 Link runbooks from the main `iopp` package docs when operating this integration.

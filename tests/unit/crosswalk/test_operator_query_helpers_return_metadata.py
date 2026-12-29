@@ -2,9 +2,9 @@ from __future__ import annotations
 
 from uuid import uuid4
 
-from iopp.crosswalk.archive import find_by_external, find_by_internal
-from iopp.crosswalk.models import MatchMethod
-from iopp.crosswalk.store import SqlCrosswalkStore
+from iopp_http.crosswalk.archive import find_by_external, find_by_internal
+from iopp_http.crosswalk.models import MatchMethod
+from iopp_http.crosswalk.store import SqlCrosswalkStore
 from tests.unit.crosswalk.fake_store import InMemoryCrosswalkStore
 
 

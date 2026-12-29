@@ -1,8 +1,14 @@
 # Glossary
 
-Canonical terms for the **iopp** kit and generated provider integrations. One word per concept; prefer these names in specs, code, and runbooks.
+Canonical terms for the **`iopp_http`** kit and generated provider integrations. One word per concept; prefer these names in specs, code, and runbooks.
+
+**IOPP** names the shared direction taxonomy (Inbound | Outbound & Pull | Push). **`iopp_http`** is the Python package for HTTP and **discrete message** integrations in this repo.
 
 For how concepts are grouped (layers, directions, folders), see [taxonomy.md](taxonomy.md).
+
+## event_bus
+
+Receive **mechanism** (`ReceiveChannel.EVENT_BUS`, manifest value `event_bus`): bus or queue consumers enqueue **discrete events** into the same inbox as webhooks (`EventBusDescriptor`, `provider:event_bus:…` delivery ids). This kit does not use the word **stream** for intake; continuous timed media belongs in a separate **flow** kit, not `iopp_http`.
 
 ## apply
 
@@ -14,7 +20,7 @@ A bookmark **mode** (`BookmarkMode.BACKFILL`) for one-off or historical replicat
 
 ## bookmark
 
-Durable **replication position** for a `(provider, resource, mode)` stream. Named after the provider field (for example `updatedAt`), not after pagination. Kit type: `iopp.state.bookmarks.Bookmark`.
+Durable **replication position** for a `(provider, resource, mode)` **pull** lane. Named after the provider field (for example `updatedAt`), not after pagination. Kit type: `iopp_http.state.bookmarks.Bookmark`.
 
 ## client
 
@@ -38,7 +44,7 @@ One of four integration flows declared in `manifest.py`: `pull`, `receive`, `pus
 
 ## domain
 
-Business side of a provider package: internal contracts, apply, ownership, sync state, crosswalk. Must not import `api.*` or `iopp.transport`.
+Business side of a provider package: internal contracts, apply, ownership, sync state, crosswalk. Must not import `api.*` or `iopp_http.transport`.
 
 ## echo suppression
 
@@ -46,11 +52,11 @@ Skips outbound push when local content hash matches what receive/pull already ap
 
 ## idempotency key
 
-Deterministic key derived from outbox identity and operation so provider writes are safe under at-least-once relay. See `iopp.state.outbox.keys`.
+Deterministic key derived from outbox identity and operation so provider writes are safe under at-least-once relay. See `iopp_http.state.outbox.keys`.
 
 ## inbox
 
-Durable store for verified inbound **receive** deliveries (webhooks, etc.): fast HTTP ack, async processing, dedupe. Kit module: `iopp.inbox`.
+Durable store for verified inbound **receive** deliveries (webhooks, etc.): fast HTTP ack, async processing, dedupe. Kit module: `iopp_http.state.inbox`.
 
 ## incremental
 
@@ -62,7 +68,7 @@ Kit-wide failure type `IntegrationError` with `IntegrationErrorKind`. Provider c
 
 ## iopp
 
-**I**nbound **|** **O**utbound **&** **P**ull **|** **P**ush — the shared Python kit (`import iopp`). The acronym names the [direction taxonomy](taxonomy.md) axes: inbound vs outbound, and the we-start flows **pull** and **push**. **Receive** (inbound, they start) and **serve** (outbound, they start) use the same matrix. Kit code is shared mechanisms only; no provider-specific logic.
+**I**nbound **|** **O**utbound **&** **P**ull **|** **P**ush — the shared Python kit (`import iopp_http`). The acronym names the [direction taxonomy](taxonomy.md) axes: inbound vs outbound, and the we-start flows **pull** and **push**. **Receive** (inbound, they start) and **serve** (outbound, they start) use the same matrix. Kit code is shared mechanisms only; no provider-specific logic.
 
 ## lifecycle
 
@@ -82,7 +88,7 @@ Time or value margin subtracted from a bookmark lower bound so the next pull ref
 
 ## outbox
 
-Transactional outbox for **push**: enqueue with the business transaction, relay asynchronously with retries. Kit module: `iopp.outbox`.
+Transactional outbox for **push**: enqueue with the business transaction, relay asynchronously with retries. Kit module: `iopp_http.state.outbox`.
 
 ## parity
 
@@ -102,7 +108,7 @@ Outbound flow **we** start: commands relayed through the **outbox** to provider 
 
 ## receive
 
-Inbound flow **they** start: webhooks, file drops, streams. Folder: `api/inbound/receive/` (subfolders per mechanism).
+Inbound flow **they** start: webhooks, file drops, **`event_bus`** bus/queue intake (discrete events). Folder: `api/inbound/receive/` (subfolders per mechanism).
 
 ## reconciliation
 
@@ -114,12 +120,13 @@ Outbound flow **they** start: provider polls our API. Folder: `api/outbound/serv
 
 ## transport
 
-Kit L1 HTTP layer (`iopp.transport`): single `httpx2` import site, timeouts, retries, rate limits, circuit breaker, pagination, error classification.
+Kit L1 HTTP layer (`iopp_http.transport`): single `httpx2` import site, timeouts, retries, rate limits, circuit breaker, pagination, error classification.
 
 ## Words avoided in names
 
 | Word | Why |
 | --- | --- |
+| `stream` | Not used in `iopp_http` names or APIs. Use **event_bus**, **bookmark**, or a future **flow** kit for continuous media. |
 | `sync` | Ambiguous (sync vs async; implies two-way flow). Use **pull**, **receive**, **push**, or **serve**. |
 | `cursor` (for state) | Means pagination only. Use **bookmark** for replication position. |
 | `manager`, `helper`, `utils` | Non-specific. Name the module after what it does (`relay`, `verify`, `loader`). |

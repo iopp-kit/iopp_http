@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import pytest
 
-from iopp.transport import (
+from iopp_http.transport import (
     BaseIntegrationSettings,
     IntegrationError,
     MockTransport,
@@ -10,7 +10,7 @@ from iopp.transport import (
     TransportSettings,
     build_sync_client,
 )
-from iopp.transport.httpx_shim import ReadTimeout, Response
+from iopp_http.transport.httpx_shim import ReadTimeout, Response
 
 
 class ClientSettings(BaseIntegrationSettings):

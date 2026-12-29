@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from iopp.policy.sync_state import should_push
+from iopp_http.policy.sync_state import should_push
 
 from ._helpers import SyncStateStub
 

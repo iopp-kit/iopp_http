@@ -1,6 +1,11 @@
 from __future__ import annotations
 
-from iopp.lifecycle import Direction, LifecycleSwitchSnapshot, ProviderManifest, direction_state
+from iopp_http.lifecycle import (
+    Direction,
+    LifecycleSwitchSnapshot,
+    ProviderManifest,
+    direction_state,
+)
 
 
 def test_direction_state_with_undeclared_direction_returns_not_declared() -> None:

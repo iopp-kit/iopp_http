@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from iopp.lifecycle import Lifecycle, ProviderManifest, lifecycle_contract_input
+from iopp_http.lifecycle import Lifecycle, ProviderManifest, lifecycle_contract_input
 
 
 def test_migrating_manifest_with_contract_derivation_returns_leaf_rule_required() -> None:

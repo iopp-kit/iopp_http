@@ -2,9 +2,9 @@ from __future__ import annotations
 
 from uuid import uuid4
 
-from iopp.history.context import get_operation_context, operation_scope
-from iopp.observability.context import get_operation_context as get_shared_operation_context
-from iopp.observability.context import resolve_correlation_id
+from iopp_http.history.context import get_operation_context, operation_scope
+from iopp_http.observability.context import get_operation_context as get_shared_operation_context
+from iopp_http.observability.context import resolve_correlation_id
 
 
 def test_bind_operation_context_with_shared_scope_returns_history_projection() -> None:

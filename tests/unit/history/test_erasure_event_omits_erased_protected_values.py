@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from iopp.history.erasure import ErasurePlanningContext, plan_erasure
+from iopp_http.history.erasure import ErasurePlanningContext, plan_erasure
 
 
 def test_erasure_event_with_protected_values_omits_erased_values() -> None:

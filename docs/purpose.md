@@ -1,21 +1,23 @@
 # Purpose
 
-This document states **why iopp exists**, what **IOPP** names, and **where responsibility stops**—for the shared kit (`import iopp`), optional Django binding (`import iopp_django`), and each generated provider package. Normative enforcement lives in import-linter contracts and the monorepo [constitution](../../../.specify/memory/constitution.md). Layer-by-layer adoption: [README.md](README.md) (kit tiers and provider L1–L4).
+This document states **why `iopp_http` exists**, what **IOPP** names, and **where responsibility stops**—for the shared HTTP kit (`import iopp_http`), optional Django binding (`import iopp_django`), and each generated provider package. Normative enforcement lives in import-linter contracts and the monorepo [constitution](../../../.specify/memory/constitution.md). Layer-by-layer adoption: [README.md](README.md) (kit tiers and provider L1–L4).
 
-## Why iopp exists
+**IOPP** (Inbound | Outbound & Pull | Push) is the **direction taxonomy** shared across kits. **`iopp_http`** is this repository’s Python package for **HTTP and discrete message** integrations (REST, webhooks, outbox, inbox). Continuous timed media (audio/video) is out of scope here and is not named **stream** in this kit—see **event_bus** vs future **flow** kits in [glossary.md](glossary.md).
+
+## Why iopp_http exists
 
 Third-party provider work should stay behind a **clean architecture boundary**:
 
 - Vendor JSON, provider DTOs, URL shapes, and HTTP libraries never reach application **domain** code.
 - Production mechanics—timeouts, retries, outbox relay, verified webhooks, bookmarks, error taxonomy—are implemented **once** in the kit instead of being reimplemented or **duplicated at multiple layers** inside each integration.
 
-iopp is **not** an all-in-one integration product that owns your entities or business rules. It is a **kit**: semver libraries, templates, and optional Django adapters. Each provider remains **your** client, mapping, direction services, and `domain/` logic. The layout names **dependencies and responsibilities**, not product philosophy.
+`iopp_http` is **not** an all-in-one integration product that owns your entities or business rules. It is a **kit**: semver libraries, templates, and optional Django adapters. Each provider remains **your** client, mapping, direction services, and `domain/` logic. The layout names **dependencies and responsibilities**, not product philosophy.
 
-Most failures in the wild come from **conflating layers** (retries in workers and clients, webhooks that map-and-save synchronously, provider types in core models). iopp separates those concerns so illegal combinations are obvious and enforceable in CI.
+Most failures in the wild come from **conflating layers** (retries in workers and clients, webhooks that map-and-save synchronously, provider types in core models). The kit separates those concerns so illegal combinations are obvious and enforceable in CI.
 
 ## Name: Inbound | Outbound & Pull | Push
 
-**iopp** / **IOPP** spells the two axes that classify every provider exchange. See [taxonomy.md](taxonomy.md) for module mapping.
+**IOPP** spells the two axes that classify every provider exchange. This package implements that model for **HTTP-shaped** channels. See [taxonomy.md](taxonomy.md) for module mapping.
 
 ```text
 Inbound  |  Outbound
@@ -27,16 +29,16 @@ Pull     |  Push
 | --- | --- | --- |
 | **I** | **Inbound** — data enters our system | `api/inbound/…` |
 | **O** | **Outbound** — data leaves our system | `api/outbound/…` |
-| **P** | **Pull** — **we** start (reads, replication) | `api/inbound/pull/` + `iopp.state.bookmarks` |
-| **P** | **Push** — **we** start (writes) | `api/outbound/push/` + `iopp.state.outbox` |
+| **P** | **Pull** — **we** start (reads, replication) | `api/inbound/pull/` + `iopp_http.state.bookmarks` |
+| **P** | **Push** — **we** start (writes) | `api/outbound/push/` + `iopp_http.state.outbox` |
 
-When **they** start the exchange, the same matrix uses **receive** (inbound: webhooks, file drops, streams) and **serve** (outbound: they poll our API). The acronym highlights direction plus the two we-start flows that anchor the heaviest shared machinery; **receive** and **serve** are first-class directions in `manifest.DIRECTIONS`, not afterthoughts.
+When **they** start the exchange, the same matrix uses **receive** (inbound: webhooks, file drops, **`event_bus`** discrete events) and **serve** (outbound: they poll our API). The acronym highlights direction plus the two we-start flows that anchor the heaviest shared machinery; **receive** and **serve** are first-class directions in `manifest.DIRECTIONS`, not afterthoughts.
 
 ## What ships where
 
 | Artifact | Owns | Does not own |
 | --- | --- | --- |
-| **`iopp`** | L1 transport, replication state (inbox, outbox, bookmarks), direction helpers (receive, serve), governance peers (lifecycle, policy, crosswalk, migration, history), observability/testing kit | Any vendor resource, DTO, or business rule |
+| **`iopp_http`** | L1 transport, replication state (inbox, outbox, bookmarks), direction helpers (receive, serve), governance peers (lifecycle, policy, crosswalk, migration, history), observability/testing kit | Any vendor resource, DTO, or business rule |
 | **`iopp_django`** | ORM adapters, admin/operator surfaces, HTTP bridges for receive/serve/tracing | Provider `api/` or `domain/` |
 | **Provider package** (`{name}_integration/`) | `api/client`, `api/mapping`, `api/inbound/*`, `api/outbound/*`, `domain/*`, composition (`container.py`, ports) | Reimplementing kit mechanisms or importing `httpx` outside the kit |
 
@@ -67,27 +69,27 @@ Provider types and raw JSON are visible only in **`api/client/`** and **`api/map
 
 Holds internal contracts, `apply/`, ownership policy inputs, sync state, crosswalk **ports**, erasure hooks, and lifecycle-specific orchestration that is not vendor-shaped.
 
-**Hard rule:** `domain/` **must not** import `api.*` or `iopp.transport` (generated scaffolds forbid `iopp` from `domain/` entirely so transport cannot leak in via another submodule). Downstream application code consumes **internal models and events**, not provider DTOs.
+**Hard rule:** `domain/` **must not** import `api.*` or `iopp_http.transport` (generated scaffolds forbid `iopp` from `domain/` entirely so transport cannot leak in via another submodule). Downstream application code consumes **internal models and events**, not provider DTOs.
 
 Enforcement: `.importlinter` on the provider package — see [import-contracts.md](../../../specs/005-provider-integration-scaffold/contracts/import-contracts.md).
 
 ## Kit internal boundaries
 
-Kit code obeys contract `kit_layers` in `packages/iopp/.importlinter`. Summary: [layer-imports.md](../../../specs/025-kit-layer-regroup/contracts/layer-imports.md).
+Kit code obeys contract `kit_layers` in `packages/iopp_http/.importlinter`. Summary: [layer-imports.md](../../../specs/025-kit-layer-regroup/contracts/layer-imports.md).
 
 High-signal splits:
 
 | Concern | Module | Must not |
 | --- | --- | --- |
-| Durable inbound queue rows | `iopp.state.inbox` | Import receive verify/enqueue or observability |
-| Inbound verify, HTTP helpers, channels | `iopp.receive` | Own persistence semantics duplicated in random app code |
-| Outbound write queue | `iopp.state.outbox` | Retry policy outside kit `RetryPolicy` |
-| Replication checkpoints | `iopp.state.bookmarks` | Use pagination **cursor** as saved state ([glossary](glossary.md)) |
-| HTTP client library | `iopp.transport` only | Appear in provider packages or `domain/` |
+| Durable inbound queue rows | `iopp_http.state.inbox` | Import receive verify/enqueue or observability |
+| Inbound verify, HTTP helpers, channels | `iopp_http.receive` | Own persistence semantics duplicated in random app code |
+| Outbound write queue | `iopp_http.state.outbox` | Retry policy outside kit `RetryPolicy` |
+| Replication checkpoints | `iopp_http.state.bookmarks` | Use pagination **cursor** as saved state ([glossary](glossary.md)) |
+| HTTP client library | `iopp_http.transport` only | Appear in provider packages or `domain/` |
 
-**No provider code under `iopp`:** resource clients and mappers live on generated packages, never in the kit import root.
+**No provider code under `iopp_http`:** resource clients and mappers live on generated packages, never in the kit import root.
 
-**Kit is libraries, not a framework:** no required service base classes; no provider switches inside `iopp`.
+**Kit is libraries, not a framework:** no required service base classes; no provider switches inside `iopp_http`.
 
 ## Production invariants (kit-owned)
 
@@ -120,7 +122,7 @@ Two-way sync requires explicit field **ownership**; naive timestamp last-writer-
 | Doc | Topic |
 | --- | --- |
 | [taxonomy.md](taxonomy.md) | Directions, kit module table |
-| [kit-layers.md](kit-layers.md) | `src/iopp/` layout and facades |
+| [kit-layers.md](kit-layers.md) | `src/iopp_http/` layout and facades |
 | [domain/README.md](domain/README.md) | Provider `domain/` adoption |
 | [l1-transport/](l1-transport/) … [l4-services/](l4-services/) | Provider layer guides |
 | [composition-scaffold.md](composition-scaffold.md) | Ports and `iopp_django` wiring |

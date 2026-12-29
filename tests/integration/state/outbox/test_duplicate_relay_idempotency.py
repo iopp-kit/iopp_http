@@ -2,9 +2,9 @@ from __future__ import annotations
 
 from datetime import timedelta
 
-from iopp.state.outbox import OutboxDraft, OutboxState, RelayPolicy, run_relay_once
+from iopp_http.state.outbox import OutboxDraft, OutboxState, RelayPolicy, run_relay_once
 
-from iopp._persistence import utcnow
+from iopp_http._persistence import utcnow
 
 
 def test_duplicate_relay_idempotency_with_same_row_uses_same_key(outbox_store: object) -> None:

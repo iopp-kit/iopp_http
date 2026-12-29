@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 import pytest
-from iopp.models import DomainModel
+from iopp_http.models import DomainModel
 from pydantic import ValidationError
 
 

@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from iopp.observability.metrics import (
+from iopp_http.observability.metrics import (
     MetricsRegistry,
     register_standard_metrics,
 )

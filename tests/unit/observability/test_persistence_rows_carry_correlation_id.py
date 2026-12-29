@@ -2,10 +2,10 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from iopp.observability.context import operation_scope, resolve_correlation_id
-from iopp.state.inbox.store import InboxStore
-from iopp.state.outbox.models import OutboxEntry, OutboxState
-from iopp.state.outbox.store import OutboxDraft, OutboxStore
+from iopp_http.observability.context import operation_scope, resolve_correlation_id
+from iopp_http.state.inbox.store import InboxStore
+from iopp_http.state.outbox.models import OutboxEntry, OutboxState
+from iopp_http.state.outbox.store import OutboxDraft, OutboxStore
 from sqlalchemy import select
 
 

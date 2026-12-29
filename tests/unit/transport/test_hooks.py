@@ -2,10 +2,14 @@ from __future__ import annotations
 
 import pytest
 
-from iopp.transport.errors import IntegrationErrorKind, WriteRefusedError, refused_before_send_error
-from iopp.transport.hooks import BodySubstringRateLimitClassifier, classify_response_with_hooks
-from iopp.transport.httpx_shim import Response
-from iopp.transport.route_interval import RouteIntervalLimiter
+from iopp_http.transport.errors import (
+    IntegrationErrorKind,
+    WriteRefusedError,
+    refused_before_send_error,
+)
+from iopp_http.transport.hooks import BodySubstringRateLimitClassifier, classify_response_with_hooks
+from iopp_http.transport.httpx_shim import Response
+from iopp_http.transport.route_interval import RouteIntervalLimiter
 
 
 def test_hooks_with_refused_before_send_reports_kind() -> None:

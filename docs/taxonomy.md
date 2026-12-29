@@ -8,17 +8,17 @@ How **iopp** and generated provider packages classify structure, flows, and fail
 
 | Module | Feature | Direction / role |
 | --- | --- | --- |
-| `iopp.models` | 006 | Tolerant provider DTO and strict domain model bases |
-| `iopp.transport` | 001 | L1 outbound HTTP; `src/iopp/transport/` |
-| `iopp.state.outbox` | 002 | Durable **push** queue state and relay |
-| `iopp.state.inbox` | 003 | Durable **receive** inbox (dedupe, claim, retention) |
-| `iopp.receive` | 003, 017 | Inbound **process**: verify, HTTP helpers, `channels/` |
-| `iopp.state.bookmarks` | 004 | **Pull** checkpoint and overlap semantics |
-| `iopp.ports` | 025 | Store protocol facades for composition |
-| `iopp.lifecycle` / `iopp.policy` | 010–011 | Runtime gates and ownership evaluators |
-| `iopp.crosswalk` / `iopp.migration` / `iopp.history` | 009, 012–013 | Peers at the same import tier |
-| `iopp.serve` | 016 | Outbound **serve** process |
-| `iopp.observability` / `iopp.testing` | 007–008 | Platform observability and test kit |
+| `iopp_http.models` | 006 | Tolerant provider DTO and strict domain model bases |
+| `iopp_http.transport` | 001 | L1 outbound HTTP; `src/iopp_http/transport/` |
+| `iopp_http.state.outbox` | 002 | Durable **push** queue state and relay |
+| `iopp_http.state.inbox` | 003 | Durable **receive** inbox (dedupe, claim, retention) |
+| `iopp_http.receive` | 003, 017 | Inbound **process**: verify, HTTP helpers, `channels/` |
+| `iopp_http.state.bookmarks` | 004 | **Pull** checkpoint and overlap semantics |
+| `iopp_http.ports` | 025 | Store protocol facades for composition |
+| `iopp_http.lifecycle` / `iopp_http.policy` | 010–011 | Runtime gates and ownership evaluators |
+| `iopp_http.crosswalk` / `iopp_http.migration` / `iopp_http.history` | 009, 012–013 | Peers at the same import tier |
+| `iopp_http.serve` | 016 | Outbound **serve** process |
+| `iopp_http.observability` / `iopp_http.testing` | 007–008 | Platform observability and test kit |
 
 Layer order (not folder nesting): [kit-layers.md](kit-layers.md). Scaffold is feature **005**; not importable kit code.
 
@@ -30,7 +30,7 @@ Blueprint layers map to folders in each `{provider}_integration/` tree:
 
 | Layer | Location | Responsibility |
 | --- | --- | --- |
-| L1 Transport | `iopp.transport` (kit) | HTTP, retries, errors, pagination |
+| L1 Transport | `iopp_http.transport` (kit) | HTTP, retries, errors, pagination |
 | L2 Client | `api/client/` | Resource APIs, DTO parse, provider → `IntegrationError` |
 | L3 Mapping | `api/mapping/` | Pure DTO ↔ domain translation |
 | L4 Services | `api/inbound/*`, `api/outbound/*` | Use cases: pull, receive, push, serve |
@@ -54,7 +54,7 @@ They start          │  receive               │  serve
 | Direction | Folder | Typical kit mechanism |
 | --- | --- | --- |
 | `pull` | `api/inbound/pull/` | Bookmarks + transport pagination |
-| `receive` | `api/inbound/receive/` | Inbox verify/dedupe + apply; optional `file_drops/` and `streams/` subfolders |
+| `receive` | `api/inbound/receive/` | Inbox verify/dedupe + apply; optional `file_drops/` and `event_bus/` subfolders |
 | `push` | `api/outbound/push/` | Outbox relay + transport |
 | `serve` | `api/outbound/serve/` | Host HTTP API (provider polls us) |
 
@@ -89,7 +89,7 @@ Relay behavior and retention alignment: [outbox-runbook.md](l4-services/outbox-r
 
 ## Integration error taxonomy
 
-Kit enum `IntegrationErrorKind` (`iopp.transport.errors`). Provider clients call `classify_response()`; services and relay logic branch on `error.kind` and `error.retryable`.
+Kit enum `IntegrationErrorKind` (`iopp_http.transport.errors`). Provider clients call `classify_response()`; services and relay logic branch on `error.kind` and `error.retryable`.
 
 | Kind | Typical HTTP | Retryable | Notes |
 | --- | --- | --- | --- |

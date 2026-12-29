@@ -37,7 +37,7 @@ Wrap retry-heavy tests with `enable_fast_retries()` to keep retry attempts and
 budget checks while forcing retry delays to zero:
 
 ```python
-from iopp.testing import enable_fast_retries
+from iopp_http.testing import enable_fast_retries
 
 with enable_fast_retries():
     result = run_with_retry_sync(...)
@@ -51,7 +51,7 @@ with enable_fast_retries():
 
 ## Reference
 
-See `packages/iopp/tests/fixtures/reference_provider/` for:
+See `packages/iopp_http/tests/fixtures/reference_provider/` for:
 
 - `index.json` enabling ordered replay
 - `items/get_item.json` for a single resource fetch

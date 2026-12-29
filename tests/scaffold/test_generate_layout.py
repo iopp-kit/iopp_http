@@ -60,7 +60,7 @@ def test_generate_layout_with_crosswalk_port_contract_reports_result(scaffold_tm
     assert "def link_created(" in text
     assert "def retire(" in text
     assert "ResolutionOutcome = Found | NotFound | PolicyBlocked" in text
-    assert "import iopp" not in text
+    assert "import iopp_http" not in text
 
 
 def test_generate_layout_with_generated_pytest_offline_reports_result(scaffold_tmp: Path) -> None:
@@ -150,7 +150,7 @@ def test_generate_layout_without_receive_mechanisms_omits_alternate_folders(
     scaffold_tmp: Path,
 ) -> None:
     assert not (scaffold_tmp / "api/inbound/receive/file_drops").exists()
-    assert not (scaffold_tmp / "api/inbound/receive/streams").exists()
+    assert not (scaffold_tmp / "api/inbound/receive/event_bus").exists()
 
 
 def test_generate_layout_with_receive_mechanisms_includes_matching_folders(tmp_path: Path) -> None:
@@ -167,7 +167,7 @@ def test_generate_layout_with_receive_mechanisms_includes_matching_folders(tmp_p
             "--directions",
             "pull,receive,push",
             "--receive-mechanisms",
-            "file_drop,stream",
+            "file_drop,event_bus",
             "--destination",
             str(tmp_path),
         ],
@@ -176,7 +176,7 @@ def test_generate_layout_with_receive_mechanisms_includes_matching_folders(tmp_p
     )
     root = tmp_path / "altreceive_integration"
     assert (root / "api/inbound/receive/file_drops").exists()
-    assert (root / "api/inbound/receive/streams").exists()
+    assert (root / "api/inbound/receive/event_bus").exists()
     manifest = (root / "manifest.py").read_text(encoding="utf-8")
     assert "file_drop" in manifest
-    assert "stream" in manifest
+    assert "event_bus" in manifest

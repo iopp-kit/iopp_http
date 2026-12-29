@@ -23,8 +23,8 @@ Generated `{provider}_integration/` packages stay **Django-free**. Host applicat
 | `ApplyStore` | App-owned ORM apply persistence (no single kit adapter) | Ownership apply under `domain/apply/` |
 | `CoreGateway` (`persistence/core_gateway.py`) | Host `core.services` or equivalent business layer | Only this file documents host service imports |
 | Webhook HTTP | `create_django_receive_view` factory | [binding.md](../../iopp_django/docs/binding.md) |
-| File-drop receive | `iopp.receive_channels` + **019** upload bridge | [receive-channels.md](l4-services/receive-channels.md), [receive-bridges.md](../../iopp_django/docs/receive-bridges.md) |
-| Stream receive | Worker loop in `entrypoints/worker.py` (no HTTP view) | [receive-channels.md](l4-services/receive-channels.md), **017** / **019** boundaries |
+| File-drop receive | `iopp_http.receive.channels` + **019** upload bridge | [receive-channels.md](l4-services/receive-channels.md), [receive-bridges.md](../../iopp_django/docs/receive-bridges.md) |
+| event_bus receive | Worker loop in `entrypoints/worker.py` (no HTTP view) | [receive-channels.md](l4-services/receive-channels.md), **017** / **019** boundaries |
 | Outbound serve polling | `iopp_django.serve` registration in host URLconf | [serve-bridges.md](../../iopp_django/docs/serve-bridges.md) |
 
 ## Wiring checklist

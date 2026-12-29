@@ -3,7 +3,7 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
-from iopp.policy.sync_state import content_hash, is_echo
+from iopp_http.policy.sync_state import content_hash, is_echo
 
 from ._helpers import SyncStateStub
 

@@ -1,9 +1,9 @@
 from __future__ import annotations
 
-from iopp.policy.evaluation import allowed_outbound_fields
-from iopp.policy.models import ConflictMode, Operation, Phase
-from iopp.policy.outcomes import Conflict
-from iopp.policy.sync_state import content_hash
+from iopp_http.policy.evaluation import allowed_outbound_fields
+from iopp_http.policy.models import ConflictMode, Operation, Phase
+from iopp_http.policy.outcomes import Conflict
+from iopp_http.policy.sync_state import content_hash
 
 from ._helpers import SyncStateStub, build_sample_policy
 

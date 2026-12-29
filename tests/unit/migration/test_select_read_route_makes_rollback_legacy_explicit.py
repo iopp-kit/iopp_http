@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from iopp.migration import MigrationPhase, ReadPurpose, SourceKind, select_read_route
+from iopp_http.migration import MigrationPhase, ReadPurpose, SourceKind, select_read_route
 
 
 def test_select_read_route_with_rollback_window_and_legacy_source_returns_legacy_route() -> None:

@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from iopp.observability.redaction import RedactionPolicy, redact_event_dict
+from iopp_http.observability.redaction import RedactionPolicy, redact_event_dict
 
 
 def test_error_reporting_scrubs_bodies_by_default_with_body_key_omits_payload() -> None:

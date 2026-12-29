@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from iopp.testing.webhooks import sign_webhook_for_test, verify_signed_webhook
+from iopp_http.testing.webhooks import sign_webhook_for_test, verify_signed_webhook
 
 
 def test_webhook_sign_with_signed_body_accepts_verification() -> None:

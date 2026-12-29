@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from iopp.migration import MigrationPhase, ReadPurpose, SourceKind, select_read_route
+from iopp_http.migration import MigrationPhase, ReadPurpose, SourceKind, select_read_route
 
 
 def test_select_read_route_with_backfill_and_parallel_serving_returns_expected_sources() -> None:

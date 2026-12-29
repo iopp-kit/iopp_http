@@ -2,9 +2,9 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from iopp.state.outbox import OutboxDraft, OutboxStore, collect_outbox_metrics
+from iopp_http.state.outbox import OutboxDraft, OutboxStore, collect_outbox_metrics
 
-from iopp.transport.errors import IntegrationError, IntegrationErrorKind
+from iopp_http.transport.errors import IntegrationError, IntegrationErrorKind
 
 
 def test_metrics_report_pending_and_dead_letter_counts(tmp_path: Path) -> None:

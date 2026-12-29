@@ -10,10 +10,11 @@ _ALLOWED_TOP_LEVEL = frozenset(
         "transport",
         "integration",
         "platform",
+        "client",
     }
 )
 
-_INTEGRATION_CHILDREN = frozenset({"governance", "replication", "directions"})
+_INTEGRATION_CHILDREN = frozenset({"client", "governance", "replication", "directions"})
 
 _GOVERNANCE_CHILDREN = frozenset({"base", "runtime", "peers"})
 
@@ -54,7 +55,7 @@ def _child_dirs(path: Path) -> set[str]:
 
 
 def test_kit_top_level_modules_with_transport_integration_platform_match_contract() -> None:
-    root = Path(__file__).resolve().parents[2] / "src" / "iopp"
+    root = Path(__file__).resolve().parents[2] / "src" / "iopp_http"
     for child in root.iterdir():
         if child.name.startswith(".") or child.name == "__pycache__":
             continue
@@ -67,7 +68,7 @@ def test_kit_top_level_modules_with_transport_integration_platform_match_contrac
 
 
 def test_kit_integration_tree_with_governance_replication_directions_match_contract() -> None:
-    integration = Path(__file__).resolve().parents[2] / "src" / "iopp" / "integration"
+    integration = Path(__file__).resolve().parents[2] / "src" / "iopp_http" / "integration"
     assert _child_dirs(integration) == _INTEGRATION_CHILDREN
 
     governance = integration / "governance"
@@ -81,13 +82,13 @@ def test_kit_integration_tree_with_governance_replication_directions_match_contr
 
 
 def test_kit_platform_tree_with_observability_and_testing_match_contract() -> None:
-    platform = Path(__file__).resolve().parents[2] / "src" / "iopp" / "platform"
+    platform = Path(__file__).resolve().parents[2] / "src" / "iopp_http" / "platform"
     assert _child_dirs(platform) == frozenset({"observability", "testing"})
 
 
 def test_kit_top_level_with_legacy_facade_dirs_rejects_layout() -> None:
-    root = Path(__file__).resolve().parents[2] / "src" / "iopp"
+    root = Path(__file__).resolve().parents[2] / "src" / "iopp_http"
     for name in _LEGACY_FACADE_DIRS:
         assert not (root / name).is_dir(), (
-            f"remove legacy facade dir {name}/; public exports live in iopp/__init__.py"
+            f"remove legacy facade dir {name}/; public exports live in iopp_http/__init__.py"
         )

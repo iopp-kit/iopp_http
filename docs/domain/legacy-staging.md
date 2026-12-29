@@ -1,6 +1,6 @@
 # Legacy staging helper
 
-`iopp.migration.legacy_staging` publishes a temporary, provider-agnostic contract for the
+`iopp_http.migration.legacy_staging` publishes a temporary, provider-agnostic contract for the
 migration leg that copies old-system data into PostgreSQL `legacy_staging` tables.
 
 ## What the kit owns

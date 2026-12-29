@@ -10,7 +10,7 @@ from pathlib import Path
 
 RECEIVE_MECHANISM_PATHS: dict[str, Path] = {
     "file_drop": Path("api/inbound/receive/file_drops"),
-    "stream": Path("api/inbound/receive/streams"),
+    "event_bus": Path("api/inbound/receive/event_bus"),
 }
 
 

@@ -4,8 +4,8 @@ from collections.abc import Callable
 from datetime import UTC, datetime
 from pathlib import Path
 
-from iopp.receive import HmacSignatureVerifier, create_receive_view
-from iopp.state.inbox import InboxProcessingState
+from iopp_http.receive import HmacSignatureVerifier, create_receive_view
+from iopp_http.state.inbox import InboxProcessingState
 from sqlalchemy.engine import Engine
 from starlette.testclient import TestClient
 

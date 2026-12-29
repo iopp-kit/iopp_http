@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from iopp.history.retention import (
+from iopp_http.history.retention import (
     DEFAULT_HOT_WINDOW_DAYS,
     DEFAULT_RETENTION_CLASS_NAME,
     default_retention_class,

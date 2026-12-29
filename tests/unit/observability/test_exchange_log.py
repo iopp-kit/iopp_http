@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from iopp.platform.observability.exchange_log import ExchangeLogRecord, build_safe_summary
+from iopp_http.platform.observability.exchange_log import ExchangeLogRecord, build_safe_summary
 
 
 def test_exchange_log_when_allowed_keys_set_returns_safe_summary() -> None:

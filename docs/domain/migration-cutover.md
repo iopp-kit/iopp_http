@@ -1,6 +1,6 @@
 # Migration parity and cutover orchestration
 
-Shared migration code lives in `iopp.migration` and stays intentionally pure: app repos own
+Shared migration code lives in `iopp_http.migration` and stays intentionally pure: app repos own
 workflow execution, persistence, queue inspection, and operator audit rows.
 
 ## What the kit owns

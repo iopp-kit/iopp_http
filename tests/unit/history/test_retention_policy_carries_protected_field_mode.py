@@ -2,8 +2,8 @@ from __future__ import annotations
 
 from datetime import UTC, datetime
 
-from iopp.history.models import HistoryArchiveManifest, ProtectedFieldMode, RetentionClass
-from iopp.history.retention import RetentionRegistry, archive_decision
+from iopp_http.history.models import HistoryArchiveManifest, ProtectedFieldMode, RetentionClass
+from iopp_http.history.retention import RetentionRegistry, archive_decision
 
 
 def test_retention_policy_with_archive_manifest_returns_protected_field_mode() -> None:

@@ -1,8 +1,8 @@
 from __future__ import annotations
 
 import pytest
-from iopp.lifecycle import Direction
-from iopp.serve import (
+from iopp_http.lifecycle import Direction
+from iopp_http.serve import (
     ServeConfigurationError,
     ServeContinuationPolicy,
     ServeDirectionPolicy,

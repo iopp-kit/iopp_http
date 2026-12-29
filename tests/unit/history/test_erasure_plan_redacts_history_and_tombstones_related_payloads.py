@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from iopp.history.erasure import (
+from iopp_http.history.erasure import (
     ErasureActionKind,
     ErasurePlanningContext,
     ErasureTarget,

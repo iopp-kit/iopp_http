@@ -1,6 +1,6 @@
 # Alternate receive channels
 
-Shared intake contracts for **file drops** and **streams** on top of the webhook inbox from feature **003**. Webhook HTTP verification stays in `iopp.receive.receive`; alternate mechanisms use `iopp.receive.channels` and the same durable inbox state (`iopp.state.inbox`) dedupe rules.
+Shared intake contracts for **file drops** and **event_bus** (discrete bus/queue events—not continuous media) on top of the webhook inbox from feature **003**. Webhook HTTP verification stays in `iopp_http.receive.receive`; alternate mechanisms use `iopp_http.receive.channels` and the same durable inbox state (`iopp_http.state.inbox`) dedupe rules.
 
 ## Channels
 
@@ -8,7 +8,7 @@ Shared intake contracts for **file drops** and **streams** on top of the webhook
 | --- | --- | --- |
 | `webhook` | Provider POSTs signed HTTP deliveries | `api/inbound/receive/` (HTTP entry) |
 | `file_drop` | Batch upload or drop-folder pickup | `api/inbound/receive/file_drops/` |
-| `stream` | Bus or queue consumers | `api/inbound/receive/streams/` |
+| `event_bus` | Bus or queue consumers | `api/inbound/receive/event_bus/` |
 
 Declare alternate mechanisms on the provider manifest (`RECEIVE_MECHANISMS` in scaffold output). Scaffold creates mechanism folders only when declared.
 
@@ -21,10 +21,10 @@ Declare alternate mechanisms on the provider manifest (`RECEIVE_MECHANISMS` in s
 
 Failed integrity checks MUST NOT call inbox put and MUST NOT log raw payload bodies.
 
-## Stream intake
+## `event_bus` intake
 
-1. Build a `StreamEventDescriptor` with `partition`, `sequence_hint`, and `event_id`.
-2. `delivery_id` is `provider:stream:partition:event_id` (stable across retries).
+1. Build a `EventBusDescriptor` with `partition`, `sequence_hint`, and `event_id`.
+2. `delivery_id` is `provider:event_bus:partition:event_id` (stable across retries).
 3. `sequence_hint` is diagnostic metadata only; dedupe remains on `delivery_id`.
 4. Hand off to the existing inbox worker claim loop from **003** after put.
 
@@ -36,12 +36,12 @@ Before enqueue, call `evaluate_receive_direction` with the provider manifest and
 
 ## Observability
 
-Bind `direction=receive` and mechanism (`file_drop`, `stream`, or `webhook`) on the operation context from **007**. Log inbox row identifiers and correlation references only — never payload bodies or secrets.
+Bind `direction=receive` and mechanism (`file_drop`, `event_bus`, or `webhook`) on the operation context from **007**. Log inbox row identifiers and correlation references only — never payload bodies or secrets.
 
 Example structured fields:
 
 - `provider`, `direction=receive`, `mechanism`, `inbox_row_id`, `delivery_id`, `correlation_id`
-- For streams: `partition`, `sequence_hint` in envelope metadata (also stored on `InboxRow.intake_metadata` when using `put_intake_envelope`)
+- For event_bus: `partition`, `sequence_hint` in envelope metadata (also stored on `InboxRow.intake_metadata` when using `put_intake_envelope`)
 
 ## Reconciliation pulls
 
@@ -54,7 +54,7 @@ python tools/scaffold_provider.py \
   --name example \
   --lifecycle permanent \
   --directions pull,receive,push \
-  --receive-mechanisms file_drop,stream
+  --receive-mechanisms file_drop,event_bus
 ```
 
 See [scaffold.md](../scaffold.md) for the full CLI.

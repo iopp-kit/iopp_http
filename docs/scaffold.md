@@ -2,15 +2,15 @@
 
 Generates a `{provider}_integration/` tree with `api/` + `domain/` layout, `manifest.py`, import-linter contracts, ownership/crosswalk placeholders, and offline-first tests. **By default** (`--composition`, on) the scaffold also emits blueprint §11 composition (`domain/ports.py`, `persistence/`, `container.py`, `entrypoints/`, `settings.py`); use **`--minimal`** for the legacy **005**-only `api/` + `domain/` tree (kit regression baseline).
 The scaffold also includes a provider-local `domain/erasure.py` stub so app composition roots can
-adapt shared `iopp.history` erasure hooks without importing provider code into the kit.
+adapt shared `iopp_http.history` erasure hooks without importing provider code into the kit.
 
-**Static `iopp.client`:** The kit ships a real `src/iopp/client/` package (re-exporting
-`iopp.integration.client`) so type checkers and `from iopp.client import …` work without relying
-only on runtime facade wiring in `iopp.__init__`.
+**Static `iopp_http.client`:** The kit ships a real `src/iopp_http/client/` package (re-exporting
+`iopp_http.integration.client`) so type checkers and `from iopp_http.client import …` work without relying
+only on runtime facade wiring in `iopp_http.__init__`.
 
 ## Quick start
 
-From this package root (`iopp-kit/iopp` or `packages/iopp` in the monorepo):
+From this package root (`iopp-kit/iopp_http` or `packages/iopp_http` in the monorepo):
 
 ```bash
 uv sync --extra dev --extra scaffold
@@ -28,7 +28,7 @@ pytest -q -m "not sandbox"
 | `--name` | Provider slug (e.g. `acme`) |
 | `--lifecycle` | `migrating`, `parallel`, or `permanent` |
 | `--directions` | Comma-separated: `pull`, `receive`, `push`, `serve`, `parity` |
-| `--receive-mechanisms` | Comma-separated alternate receive: `file_drop`, `stream` (requires `receive`) |
+| `--receive-mechanisms` | Comma-separated alternate receive: `file_drop`, `event_bus` (requires `receive`) |
 | `--resources` | Comma-separated client resource module names |
 | `--read-only` | Drops `push` and `serve` from directions (read-only profile) |
 | `--destination` | Output directory (default: repo root) |
@@ -49,7 +49,7 @@ Before removing a migrating integration after cutover:
 Use `python tools/verify_migrating_isolation.py path/to/{provider}_integration` as a stub check that the contract is present.
 
 Generated `manifest.py` exports a validated `MANIFEST: ProviderManifest` value from
-`iopp.lifecycle`; see [lifecycle-controls.md](domain/lifecycle-controls.md) for runtime gating,
+`iopp_http.lifecycle`; see [lifecycle-controls.md](domain/lifecycle-controls.md) for runtime gating,
 typed cutover switches, and lifecycle-derived contract inputs.
 
 Scaffolded `{provider}_integration/` packages stay framework-neutral. With the default composition
@@ -58,7 +58,7 @@ profile, stub adapters and `container.py` document where host wiring belongs; se
 replay/rewind, and worker entrypoints belong in the host application via
 [binding.md](../../iopp_django/docs/binding.md).
 
-Generated `domain/policy/loader.py` delegates to the shared `iopp.policy` loader. Keep
+Generated `domain/policy/loader.py` delegates to the shared `iopp_http.policy` loader. Keep
 provider-specific ownership declarations in `domain/policy/ownership.yaml`; see
 [ownership-policy.md](domain/ownership-policy.md) for the shared rule model, delete modes, and echo
 suppression expectations.
@@ -66,7 +66,7 @@ suppression expectations.
 ## Kit regression tests
 
 ```bash
-cd packages/iopp
+cd packages/iopp_http
 pytest tests/scaffold -q
 ```
 
@@ -74,7 +74,7 @@ pytest tests/scaffold -q
 
 - [specs/code-layout.md](../../../specs/code-layout.md#where-api-and-domain-live) — workspace map: provider `api/` + `domain/` vs kit modules vs `iopp_django`
 - [l4-services/serve.md](l4-services/serve.md) — shared serve contracts, cursor semantics, and `api/outbound/serve/` guidance
-- [l4-services/receive-channels.md](l4-services/receive-channels.md) — file-drop and stream intake envelopes on the shared inbox
+- [l4-services/receive-channels.md](l4-services/receive-channels.md) — file-drop and event_bus intake envelopes on the shared inbox
 - [l2-client/schema-contracts.md](l2-client/schema-contracts.md) — `ProviderModel` / `DomainModel` bases for generated DTOs
 - [l3-mapping/mapping.md](l3-mapping/mapping.md) — pure `api/mapping/` conventions and error semantics
 - [domain/lifecycle-controls.md](domain/lifecycle-controls.md) — shared lifecycle runtime, switch evaluation, and contract derivation

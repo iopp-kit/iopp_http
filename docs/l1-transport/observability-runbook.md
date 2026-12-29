@@ -7,7 +7,7 @@ inherit `correlation_id` from `get_operation_context()` when callers omit explic
 Django host apps should use the wrappers in `iopp_django.context` rather than reimplementing
 correlation binding; see [binding.md](../../../iopp_django/docs/binding.md).
 When the same unit of work also records model history, nest
-`iopp.history.bind_operation_context(...)` inside the bound operation scope so history and
+`iopp_http.history.bind_operation_context(...)` inside the bound operation scope so history and
 observability reuse one correlation narrative. See [model-history.md](../domain/model-history.md).
 
 Lifecycle-wide stops, per-direction disables, migrating-provider `read_source`, and
@@ -36,7 +36,7 @@ Allowed structured keys: `provider`, `direction`, `operation`, `resource`, `corr
 Forbidden: raw `body`, `payload`, tokens, and deny-listed PII keys. Reference IDs only in errors.
 
 When OpenTelemetry is enabled in the host app, `configure_integration_logging()` merges
-`trace_id` from `iopp.observability.tracing.current_trace_id()` on each log line. Django
+`trace_id` from `iopp_http.observability.tracing.current_trace_id()` on each log line. Django
 adopters enable request spans via [tracing.md](../../../iopp_django/docs/tracing.md); custom structlog
 stacks should call the same helper in a processor **after** operation context merge and
 **before** redaction.

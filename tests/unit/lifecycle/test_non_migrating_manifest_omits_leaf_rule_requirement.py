@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 import pytest
-from iopp.lifecycle import ProviderManifest, lifecycle_contract_input
+from iopp_http.lifecycle import ProviderManifest, lifecycle_contract_input
 
 
 @pytest.mark.parametrize(

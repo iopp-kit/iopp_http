@@ -2,7 +2,7 @@
 
 Provider folder **`api/mapping/`**: pure translation between tolerant provider DTOs (`api/client/models/`) and internal shapes (`domain/contracts/`). No HTTP, databases, or `domain/apply/`.
 
-Feature **006** (`iopp.models`) supplies bases and helpers; this guide covers how generated and hand-written providers use them.
+Feature **006** (`iopp_http.models`) supplies bases and helpers; this guide covers how generated and hand-written providers use them.
 
 ## Responsibilities
 
@@ -51,10 +51,10 @@ Keep mappers pure so push/receive tests can assert params without network.
 
 ## Enums and unknown wire values
 
-Store enum-like provider fields as wire `str` on DTOs. Map in L3 with `map_provider_enum` from `iopp.models`:
+Store enum-like provider fields as wire `str` on DTOs. Map in L3 with `map_provider_enum` from `iopp_http.models`:
 
 ```python
-from iopp.models import map_provider_enum
+from iopp_http.models import map_provider_enum
 
 stage = map_provider_enum(dto.lifecycle_stage, STAGE_TABLE, default=LifecycleStage.UNKNOWN)
 ```
@@ -71,7 +71,7 @@ Contract: unrecognized or empty wire values map to `default` (usually `UNKNOWN`)
 | Other unrecoverable translation | `SemanticMappingError` |
 | Strict internal model build | Pydantic `ValidationError` on `DomainModel` |
 
-Subclasses live in `iopp.models.errors`. Services treat `MappingError` as a dead-letter or quarantine path, not as transport retries.
+Subclasses live in `iopp_http.models.errors`. Services treat `MappingError` as a dead-letter or quarantine path, not as transport retries.
 
 DTO/base rules: [schema-contracts.md](../l2-client/schema-contracts.md).
 

@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from iopp.lifecycle import Direction, Lifecycle, ProviderManifest
+from iopp_http.lifecycle import Direction, Lifecycle, ProviderManifest
 
 
 MANIFEST: ProviderManifest = ProviderManifest(
@@ -31,4 +31,4 @@ RECEIVE_MECHANISMS: frozenset[str] = frozenset(
 )
 
 # When Direction.SERVE is present, implement provider-initiated reads under api/outbound/serve/
-# using iopp.serve contracts (distinct from api/outbound/push/ outbox delivery).
+# using iopp_http.serve contracts (distinct from api/outbound/push/ outbox delivery).

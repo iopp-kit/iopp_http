@@ -58,7 +58,7 @@ receive_mechanisms:
   multiselect: true
   choices:
     - file_drop
-    - stream
+    - event_bus
 
 composition:
   type: bool

@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from iopp.history.erasure import ErasurePlanningContext, plan_erasure
+from iopp_http.history.erasure import ErasurePlanningContext, plan_erasure
 
 
 def test_erasure_plan_with_retention_override_reason_records_override() -> None:

@@ -3,9 +3,9 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
-from iopp.testing import load_fixture_catalog, mock_transport_from_fixtures
+from iopp_http.testing import load_fixture_catalog, mock_transport_from_fixtures
 
-from iopp.transport import BaseIntegrationSettings, TransportSettings, build_sync_client
+from iopp_http.transport import BaseIntegrationSettings, TransportSettings, build_sync_client
 
 
 def test_replay_matches_recorded_response_with_fixture_returns_json(tmp_path: Path) -> None:

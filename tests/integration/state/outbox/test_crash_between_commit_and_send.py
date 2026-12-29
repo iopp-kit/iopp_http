@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from iopp.state.outbox import OutboxDraft, OutboxState, run_relay_once
+from iopp_http.state.outbox import OutboxDraft, OutboxState, run_relay_once
 
 
 def test_crash_between_commit_and_send_when_commit_first_survives_until_relay(

@@ -3,7 +3,12 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
-from iopp.transport import CursorPaginator, LinkHeaderPaginator, OffsetPaginator, PageTokenPaginator
+from iopp_http.transport import (
+    CursorPaginator,
+    LinkHeaderPaginator,
+    OffsetPaginator,
+    PageTokenPaginator,
+)
 
 FIXTURES = Path(__file__).parent / "fixtures"
 

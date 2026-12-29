@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from iopp.state.bookmarks import Bookmark, BookmarkMode
+from iopp_http.state.bookmarks import Bookmark, BookmarkMode
 
 
 class InMemoryBookmarkStore:

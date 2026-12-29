@@ -14,7 +14,7 @@ _KIT_ROOT = Path(__file__).resolve().parents[1]
 _TEMPLATE = _KIT_ROOT / "templates" / "provider-service"
 _VALID_LIFECYCLES = frozenset({"migrating", "parallel", "permanent"})
 _VALID_DIRECTIONS = frozenset({"pull", "receive", "push", "serve", "parity"})
-_VALID_RECEIVE_MECHANISMS = frozenset({"file_drop", "stream"})
+_VALID_RECEIVE_MECHANISMS = frozenset({"file_drop", "event_bus"})
 _SLUG_RE = re.compile(r"^[a-z][a-z0-9_]*$")
 
 
@@ -61,7 +61,7 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument(
         "--receive-mechanisms",
         default="",
-        help="Comma-separated alternate receive mechanisms: file_drop, stream",
+        help="Comma-separated alternate receive mechanisms: file_drop, event_bus",
     )
     parser.add_argument(
         "--read-only",
@@ -159,7 +159,7 @@ def main(argv: list[str] | None = None) -> int:
     print(f"Scaffolded provider at {out}")
     if args.lifecycle == "migrating":
         print(
-            "Next: wire iopp.migration select_read_route(), run_parity(), "
+            "Next: wire iopp_http.migration select_read_route(), run_parity(), "
             "evaluate_cutover(), and evaluate_rollback() from your host adapters."
         )
     return 0

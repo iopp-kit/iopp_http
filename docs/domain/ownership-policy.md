@@ -1,6 +1,6 @@
 # Ownership sync policy
 
-The shared `iopp.policy` package owns typed ownership policy parsing, phase-aware field
+The shared `iopp_http.policy` package owns typed ownership policy parsing, phase-aware field
 evaluation, delete-mode evaluation, and sync-state helpers for echo suppression.
 
 ## What providers own
@@ -45,7 +45,7 @@ Both-owned fields must declare a conflict mode. Timestamp last-writer-wins is fo
 
 ## Sync-state expectations
 
-Store these sync-state values outside `iopp.policy` and pass them back into the pure helpers:
+Store these sync-state values outside `iopp_http.policy` and pass them back into the pure helpers:
 
 - `last_pushed_hash`: content hash of the most recent mapped payload we pushed out
 - `last_pulled_hash`: content hash of the most recent mapped payload we accepted inbound

@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 import pytest
-from iopp.lifecycle import LifecycleSwitchSnapshot
+from iopp_http.lifecycle import LifecycleSwitchSnapshot
 from pydantic import ValidationError
 
 

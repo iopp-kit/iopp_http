@@ -1,8 +1,12 @@
 from __future__ import annotations
 
 import pytest
-from iopp.history.models import ProtectedFieldMode, RetentionClass
-from iopp.history.retention import HistoryConfigurationError, RetentionRegistry, archive_decision
+from iopp_http.history.models import ProtectedFieldMode, RetentionClass
+from iopp_http.history.retention import (
+    HistoryConfigurationError,
+    RetentionRegistry,
+    archive_decision,
+)
 
 
 def test_retention_registry_with_archive_class_and_missing_manifest_raises_error() -> None:

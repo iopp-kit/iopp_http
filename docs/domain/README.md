@@ -1,6 +1,6 @@
 # Domain
 
-Provider folder **`domain/`**: internal contracts, **apply**, ownership policy, sync state, crosswalk ports, and erasure hooks. Must not import `api.*` or `iopp.transport`.
+Provider folder **`domain/`**: internal contracts, **apply**, ownership policy, sync state, crosswalk ports, and erasure hooks. Must not import `api.*` or `iopp_http.transport`.
 
 | Doc | Feature |
 | --- | --- |

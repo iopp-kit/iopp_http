@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from iopp.lifecycle import LifecycleSwitchSnapshot, ProviderManifest, ReadSource, read_source
+from iopp_http.lifecycle import LifecycleSwitchSnapshot, ProviderManifest, ReadSource, read_source
 
 
 def test_read_source_with_default_switches_returns_legacy() -> None:

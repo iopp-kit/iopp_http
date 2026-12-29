@@ -107,21 +107,21 @@ def main() -> int:
         assert (serve_capable / "api/outbound/serve").exists()
         assert (serve_capable / "api/outbound/push").exists()
         serve_readme = (serve_capable / "README.md").read_text(encoding="utf-8")
-        assert "iopp.serve" in serve_readme
+        assert "iopp_http.serve" in serve_readme
         _verify_integration(serve_capable)
 
         receive_only = _scaffold(dest, name="recvonly", directions="pull,receive,push")
         assert not (receive_only / "api/inbound/receive/file_drops").exists()
-        assert not (receive_only / "api/inbound/receive/streams").exists()
+        assert not (receive_only / "api/inbound/receive/event_bus").exists()
 
         alternate_receive = _scaffold(
             dest,
             name="altrecv",
             directions="pull,receive,push",
-            receive_mechanisms="file_drop,stream",
+            receive_mechanisms="file_drop,event_bus",
         )
         assert (alternate_receive / "api/inbound/receive/file_drops").exists()
-        assert (alternate_receive / "api/inbound/receive/streams").exists()
+        assert (alternate_receive / "api/inbound/receive/event_bus").exists()
         alt_manifest = (alternate_receive / "manifest.py").read_text(encoding="utf-8")
         assert "RECEIVE_MECHANISMS" in alt_manifest
         _verify_integration(alternate_receive)

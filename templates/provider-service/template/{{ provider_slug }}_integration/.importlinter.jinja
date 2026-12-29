@@ -101,12 +101,12 @@ forbidden_modules =
     {{ provider_slug }}_integration.api.outbound
 
 {% endif %}
-{% if 'stream' in receive_mechanisms %}
-[importlinter:contract:streams_isolated]
-name = Stream receive must not import pull or outbound
+{% if 'event_bus' in receive_mechanisms %}
+[importlinter:contract:event_bus_isolated]
+name = event_bus receive must not import pull or outbound
 type = forbidden
 source_modules =
-    {{ provider_slug }}_integration.api.inbound.receive.streams
+    {{ provider_slug }}_integration.api.inbound.receive.event_bus
 forbidden_modules =
     {{ provider_slug }}_integration.api.inbound.pull
     {{ provider_slug }}_integration.api.outbound
@@ -131,7 +131,7 @@ forbidden_modules =
 {% endif %}
 
 [importlinter:contract:httpx_single_site]
-name = Only iopp.transport may import httpx2
+name = Only iopp_http.transport may import httpx2
 type = forbidden
 source_modules =
     {{ provider_slug }}_integration

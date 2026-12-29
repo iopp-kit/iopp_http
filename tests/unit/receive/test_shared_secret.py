@@ -1,8 +1,7 @@
 from __future__ import annotations
 
 import pytest
-
-from iopp.receive.verify import VerificationError, verify_shared_secret
+from iopp_http.receive.verify import VerificationError, verify_shared_secret
 
 
 def test_shared_secret_when_mismatch_raises_verification_error() -> None:

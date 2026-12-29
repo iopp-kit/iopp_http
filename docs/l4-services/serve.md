@@ -1,6 +1,6 @@
 # Outbound serve
 
-The shared `iopp.serve` module is the typed boundary for provider-initiated reads: polled APIs,
+The shared `iopp_http.serve` module is the typed boundary for provider-initiated reads: polled APIs,
 incremental feeds, and export-style downloads. It keeps `serve` distinct from `push` and reuses
 lifecycle, migration read-source, and observability inputs from adjacent kit features.
 
@@ -12,7 +12,7 @@ lifecycle, migration read-source, and observability inputs from adjacent kit fea
 | `push` | We deliver writes after local changes | Outbox, idempotency, transport retries |
 
 Provider `api/outbound/serve/` modules implement concrete endpoints or export adapters. They consume
-`iopp.serve` contracts and MUST NOT reuse push outbox semantics for served reads. Provider DTOs stay
+`iopp_http.serve` contracts and MUST NOT reuse push outbox semantics for served reads. Provider DTOs stay
 in `api/client/` and MUST NOT leak into the shared kit.
 
 ## Declare a serve capability
@@ -20,7 +20,7 @@ in `api/client/` and MUST NOT leak into the shared kit.
 Use `define_serve_capability()` to describe one served resource or export family:
 
 ```python
-from iopp.serve import (
+from iopp_http.serve import (
     ServeContinuationPolicy,
     ServeDirectionPolicy,
     ServeRequestScope,
@@ -83,7 +83,7 @@ the shared module models validity states and outcomes only.
 
 Use `evaluate_serve_direction()` with the provider `ProviderManifest`, runtime
 `LifecycleSwitchSnapshot`, and a canonical `OperationContext` (`direction="serve"`). The helper
-reuses `iopp.lifecycle.direction_state()` instead of ad hoc booleans and copies migrating
+reuses `iopp_http.lifecycle.direction_state()` instead of ad hoc booleans and copies migrating
 `read_source` values from lifecycle switches. For migrating providers, pass `migration_phase` so
 `select_read_route()` can block serve reads that would hit `diagnostic_only` routes.
 

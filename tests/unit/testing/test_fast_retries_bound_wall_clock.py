@@ -1,9 +1,9 @@
 from __future__ import annotations
 
-from iopp.testing.retry import enable_fast_retries
+from iopp_http.testing.retry import enable_fast_retries
 
-from iopp.transport.errors import IntegrationError, IntegrationErrorKind
-from iopp.transport.retry import RetryPolicy, run_with_retry_sync
+from iopp_http.transport.errors import IntegrationError, IntegrationErrorKind
+from iopp_http.transport.retry import RetryPolicy, run_with_retry_sync
 
 
 def test_fast_retries_with_enable_fast_retries_never_sleeps() -> None:
