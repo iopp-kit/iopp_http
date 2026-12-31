@@ -1,4 +1,4 @@
-"""Python bind of iopp_core direction gating and idempotency keys."""
+"""Python bind of kernel direction gating and idempotency keys (Rust canonical)."""
 
 from __future__ import annotations
 
