@@ -4,7 +4,7 @@ from datetime import timedelta
 from pathlib import Path
 
 import pytest
-from iopp_http.state.bookmarks import BookmarkMode, BookmarkStore
+from iopp_py.state.bookmarks import BookmarkMode, BookmarkStore
 
 
 def test_safe_checkpoint_with_advance_requires_monotonic_progress(tmp_path: Path) -> None:

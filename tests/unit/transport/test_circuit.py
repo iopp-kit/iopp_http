@@ -4,8 +4,8 @@ from datetime import timedelta
 
 import pytest
 
-from iopp_http._persistence import utcnow
-from iopp_http.transport import (
+from iopp_py._persistence import utcnow
+from iopp_py.transport import (
     BaseIntegrationSettings,
     IntegrationError,
     MockTransport,
@@ -13,7 +13,7 @@ from iopp_http.transport import (
     TransportSettings,
     build_sync_client,
 )
-from iopp_http.transport.httpx_shim import ReadTimeout, Response
+from iopp_py.transport.httpx_shim import ReadTimeout, Response
 
 
 class ClientSettings(BaseIntegrationSettings):

@@ -1,9 +1,9 @@
 from uuid import UUID
 
-from iopp_http.core_rules import derive_idempotency_key, direction_allowed
-from iopp_http.lifecycle import Direction, Lifecycle, ProviderManifest
-from iopp_http.lifecycle.switches import LifecycleSwitchSnapshot
-from iopp_http.state.outbox.keys import derive_idempotency_key as outbox_key
+from iopp_py.core_rules import derive_idempotency_key, direction_allowed
+from iopp_py.lifecycle import Direction, Lifecycle, ProviderManifest
+from iopp_py.lifecycle.switches import LifecycleSwitchSnapshot
+from iopp_py.state.outbox.keys import derive_idempotency_key as outbox_key
 
 
 def test_core_rules_declared_push_returns_true() -> None:

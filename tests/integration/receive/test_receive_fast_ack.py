@@ -4,7 +4,7 @@ from collections.abc import Callable
 from datetime import UTC, datetime
 from pathlib import Path
 
-from iopp_http.receive import HmacSignatureVerifier, create_receive_view
+from iopp_py.receive import HmacSignatureVerifier, create_receive_view
 from sqlalchemy.engine import Engine
 from starlette.testclient import TestClient
 

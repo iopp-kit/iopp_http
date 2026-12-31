@@ -2,7 +2,7 @@ from __future__ import annotations
 
 from enum import StrEnum
 
-from iopp_http.models import map_provider_enum
+from iopp_py.models import map_provider_enum
 
 
 class Status(StrEnum):

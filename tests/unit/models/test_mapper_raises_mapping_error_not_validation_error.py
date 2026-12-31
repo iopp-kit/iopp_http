@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 import pytest
-from iopp_http.models import ProviderModel, RequiredFieldMissing
+from iopp_py.models import ProviderModel, RequiredFieldMissing
 from pydantic import ValidationError
 
 

@@ -1,8 +1,8 @@
 from __future__ import annotations
 
-from iopp_http._persistence import utcnow
-from iopp_http.transport import IntegrationErrorKind
-from iopp_http.transport.rate_limit import (
+from iopp_py._persistence import utcnow
+from iopp_py.transport import IntegrationErrorKind
+from iopp_py.transport.rate_limit import (
     RateLimitBucket,
     local_rate_limited_error,
     provider_rate_limited_error,

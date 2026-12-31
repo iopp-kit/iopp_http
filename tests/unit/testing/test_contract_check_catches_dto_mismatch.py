@@ -3,8 +3,8 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
-from iopp_http.models import ProviderModel
-from iopp_http.testing.contract_check import validate_fixtures_against_dto
+from iopp_py.models import ProviderModel
+from iopp_py.testing.contract_check import validate_fixtures_against_dto
 from pydantic import Field
 
 

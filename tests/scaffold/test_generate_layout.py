@@ -60,7 +60,7 @@ def test_generate_layout_with_crosswalk_port_contract_reports_result(scaffold_tm
     assert "def link_created(" in text
     assert "def retire(" in text
     assert "ResolutionOutcome = Found | NotFound | PolicyBlocked" in text
-    assert "import iopp_http" not in text
+    assert "import iopp_py" not in text
 
 
 def test_generate_layout_with_generated_pytest_offline_reports_result(scaffold_tmp: Path) -> None:

@@ -1,8 +1,8 @@
 from __future__ import annotations
 
-from iopp_http.testing.fixtures import FixtureRecord, match_httpx_request
+from iopp_py.testing.fixtures import FixtureRecord, match_httpx_request
 
-from iopp_http.transport.httpx_shim import URL, Request
+from iopp_py.transport.httpx_shim import URL, Request
 
 
 def test_fixture_request_matching_with_extra_query_params_returns_match() -> None:

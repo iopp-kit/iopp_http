@@ -22,7 +22,7 @@ def _forbidden_imports(path: Path) -> list[str]:
 
 
 def test_core_modules_remain_django_free_with_ast_scan_detects_no_framework_imports() -> None:
-    package_root = Path(__file__).resolve().parents[2] / "src" / "iopp_http"
+    package_root = Path(__file__).resolve().parents[2] / "src" / "iopp_py"
     offenders: list[str] = []
     for path in package_root.rglob("*.py"):
         forbidden = _forbidden_imports(path)

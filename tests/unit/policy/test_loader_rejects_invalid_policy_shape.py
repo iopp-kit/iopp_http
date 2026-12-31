@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 import pytest
-from iopp_http.policy.loader import load_policy
+from iopp_py.policy.loader import load_policy
 
 
 def test_loader_rejects_invalid_policy_shape_with_bad_owner_raises_value_error(tmp_path) -> None:

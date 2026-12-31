@@ -1,6 +1,6 @@
 # Crosswalk operations
 
-The kit publishes `SqlCrosswalkStore` (SQLAlchemy) and domain protocols under `iopp_http.crosswalk`.
+The kit publishes `SqlCrosswalkStore` (SQLAlchemy) and domain protocols under `iopp_py.crosswalk`.
 Django applications should **not** fork kit ORM models into `iopp` src; bind through a thin adapter
 in the integration service instead.
 
@@ -39,14 +39,14 @@ When the host database already runs kit Alembic migrations with `iopp_crosswalk`
 1. Run Alembic/SQL migrations that include `iopp_crosswalk` (see `packages/http/migrations/versions/`).
 2. Construct `SqlCrosswalkStore.from_url(settings.DATABASE_URL)` once per process (or inject a shared engine).
 3. In the composition root (worker bootstrap or `container.py`), implement `domain/crosswalk.py` `CrosswalkPort` against injected `CrosswalkStore`.
-4. Wire the store in Django startup (AppConfig `ready()` or task worker bootstrap); do not import Django models from `iopp_http.crosswalk`.
+4. Wire the store in Django startup (AppConfig `ready()` or task worker bootstrap); do not import Django models from `iopp_py.crosswalk`.
 
 Choose **either** ORM-owned crosswalk tables (**021**) **or** the shared SQLAlchemy table — not both
 for the same logical mapping set.
 
 ## Operator queries
 
-Use metadata-only helpers from `iopp_http.crosswalk.archive` for support lookups:
+Use metadata-only helpers from `iopp_py.crosswalk.archive` for support lookups:
 
 - `find_by_external(...) -> list[tuple[internal_id, updated_at]]`
 - `find_by_internal(...) -> list[tuple[external_id, updated_at]]`
@@ -88,5 +88,5 @@ replay. Crosswalk linking should return the existing active row instead of creat
 
 Call `retire_provider` during migrating provider teardown so active mappings move to `retired` while audit references remain addressable by row id.
 When privacy workflows need identifier-link cleanup, expose that provider-local behavior as a
-crosswalk hook for `iopp_http.history.plan_erasure()` rather than importing application code into the
+crosswalk hook for `iopp_py.history.plan_erasure()` rather than importing application code into the
 kit; see [model-history.md](model-history.md).

@@ -2,7 +2,7 @@ from __future__ import annotations
 
 from datetime import UTC, datetime, timedelta
 
-from iopp_http.migration import (
+from iopp_py.migration import (
     MigrationBridgeBoundary,
     StagingSourceDescriptor,
     StagingTargetSurface,

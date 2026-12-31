@@ -3,7 +3,7 @@ from __future__ import annotations
 from datetime import timedelta
 
 import pytest
-from iopp_http.state.inbox import InboxStore, purge_expired_rows
+from iopp_py.state.inbox import InboxStore, purge_expired_rows
 
 
 def test_retention_margin_with_shorter_retention_than_tolerance_raises_error() -> None:

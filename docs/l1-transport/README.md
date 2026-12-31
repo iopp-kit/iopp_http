@@ -1,6 +1,6 @@
 # L1 — Transport
 
-Kit module [`iopp_http.transport`](../../src/iopp_http/transport/) (feature **001**): single `httpx2` import site, timeouts, retries, rate limits, circuit breaker, pagination, and `IntegrationError` classification.
+Kit module [`iopp_py.transport`](../../src/iopp_py/transport/) (feature **001**): single `httpx2` import site, timeouts, retries, rate limits, circuit breaker, pagination, and `IntegrationError` classification.
 
 Provider packages add **L2** `api/client/` on top of kit clients; `transport/client.py` is the L1 HTTP factory, not `api/client/`.
 
@@ -8,4 +8,4 @@ Provider packages add **L2** `api/client/` on top of kit clients; `transport/cli
 | --- | --- |
 | [observability-runbook.md](observability-runbook.md) | **007** — correlation IDs, log keys, httpx child spans |
 
-Code reference: [`src/iopp_http/transport/README.md`](../../src/iopp_http/transport/README.md). Errors and HTTP mapping: [taxonomy.md](../taxonomy.md#integration-error-taxonomy).
+Code reference: [`src/iopp_py/transport/README.md`](../../src/iopp_py/transport/README.md). Errors and HTTP mapping: [taxonomy.md](../taxonomy.md#integration-error-taxonomy).

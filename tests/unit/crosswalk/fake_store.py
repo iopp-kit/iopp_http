@@ -3,10 +3,10 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 from uuid import UUID, uuid4
 
-from iopp_http.crosswalk.models import CrosswalkRow, CrosswalkStatus, MatchMethod
-from iopp_http.crosswalk.outcomes import Found, NotFound, ResolutionOutcome
+from iopp_py.crosswalk.models import CrosswalkRow, CrosswalkStatus, MatchMethod
+from iopp_py.crosswalk.outcomes import Found, NotFound, ResolutionOutcome
 
-from iopp_http._persistence import utcnow
+from iopp_py._persistence import utcnow
 
 
 @dataclass(slots=True)

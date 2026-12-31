@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 import pytest
-from iopp_http.history.context import ActorValidationError, operation_scope
+from iopp_py.history.context import ActorValidationError, operation_scope
 
 
 def test_bind_operation_context_with_unknown_actor_shape_raises_error() -> None:

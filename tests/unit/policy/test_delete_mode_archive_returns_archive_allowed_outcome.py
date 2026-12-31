@@ -1,8 +1,8 @@
 from __future__ import annotations
 
-from iopp_http.policy.evaluation import allowed_model_operation
-from iopp_http.policy.models import Operation, Phase
-from iopp_http.policy.outcomes import Allowed
+from iopp_py.policy.evaluation import allowed_model_operation
+from iopp_py.policy.models import Operation, Phase
+from iopp_py.policy.outcomes import Allowed
 
 from ._helpers import build_sample_policy
 

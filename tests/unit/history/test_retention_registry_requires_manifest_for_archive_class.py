@@ -1,8 +1,8 @@
 from __future__ import annotations
 
 import pytest
-from iopp_http.history.models import ProtectedFieldMode, RetentionClass
-from iopp_http.history.retention import (
+from iopp_py.history.models import ProtectedFieldMode, RetentionClass
+from iopp_py.history.retention import (
     HistoryConfigurationError,
     RetentionRegistry,
     archive_decision,

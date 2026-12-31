@@ -2,8 +2,8 @@ from __future__ import annotations
 
 from uuid import uuid4
 
-from iopp_http.crosswalk.models import MatchMethod
-from iopp_http.crosswalk.outcomes import Found
+from iopp_py.crosswalk.models import MatchMethod
+from iopp_py.crosswalk.outcomes import Found
 from tests.unit.crosswalk.fake_store import InMemoryCrosswalkStore
 
 

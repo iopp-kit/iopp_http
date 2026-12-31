@@ -2,9 +2,9 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from iopp_http.observability.metrics import IntegrationMetrics, MetricsRegistry
-from iopp_http.state.inbox.store import InboxStore
-from iopp_http.state.outbox.store import OutboxDraft, OutboxStore
+from iopp_py.observability.metrics import IntegrationMetrics, MetricsRegistry
+from iopp_py.state.inbox.store import InboxStore
+from iopp_py.state.outbox.store import OutboxDraft, OutboxStore
 
 
 def test_backlog_gauges_from_stores_with_pending_rows_updates_gauges(tmp_path: Path) -> None:

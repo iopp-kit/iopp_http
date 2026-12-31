@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 import pytest
-from iopp_http.migration import (
+from iopp_py.migration import (
     MigrationBridgeBoundary,
     MigrationConfigurationError,
     StagingSourceDescriptor,

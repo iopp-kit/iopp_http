@@ -1,13 +1,13 @@
 # Model Change History
 
-The shared `iopp_http.history` surface defines provider-agnostic contracts for model-change context,
+The shared `iopp_py.history` surface defines provider-agnostic contracts for model-change context,
 retention, archive manifests, and subject-erasure planning. Concrete tables, triggers, ORM hooks,
 partitions, and archive jobs stay in application repositories.
 
 ## Context binding
 
-- Bind `iopp_http.observability.operation_scope(...)` at the write entrypoint first.
-- Nest `iopp_http.history.bind_operation_context(actor=..., **related_ids)` inside that scope so
+- Bind `iopp_py.observability.operation_scope(...)` at the write entrypoint first.
+- Nest `iopp_py.history.bind_operation_context(actor=..., **related_ids)` inside that scope so
   history and observability share the same `correlation_id`.
 - Approved actor vocabulary is limited to `user:`, `integration:`, `migration:`, `system:`, and
   `admin-shell:` values.
@@ -51,7 +51,7 @@ Ordered selection and fallback ladder:
 Production compliance:
 
 - Alert when metric `history_events_without_context` is greater than zero (NULL context on a
-  history event; blueprint §17). Kit constant: `iopp_http.history.HISTORY_EVENTS_WITHOUT_CONTEXT_METRIC`.
+  history event; blueprint §17). Kit constant: `iopp_py.history.HISTORY_EVENTS_WITHOUT_CONTEXT_METRIC`.
 
 Bookkeeping-only changes remain suppressible through `diff_business_fields()` and
 `is_bookkeeping_only_change()`. The default ignore set covers `updated_at`, `last_seen_at`,
@@ -104,7 +104,7 @@ never includes erased protected values.
 ## Scaffold guidance
 
 Generated integrations keep provider-specific erasure behavior in `domain/erasure.py`. The
-composition root adapts those provider-local ports to `iopp_http.history` so the shared kit never
+composition root adapts those provider-local ports to `iopp_py.history` so the shared kit never
 imports provider code.
 
 ## Django binding

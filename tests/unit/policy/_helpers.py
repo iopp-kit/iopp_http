@@ -2,7 +2,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 
-from iopp_http.policy.models import (
+from iopp_py.policy.models import (
     BlankMode,
     ConflictMode,
     DeleteMode,

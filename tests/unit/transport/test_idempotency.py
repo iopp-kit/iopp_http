@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from iopp_http.transport.idempotency import make_idempotency_key
+from iopp_py.transport.idempotency import make_idempotency_key
 
 
 def test_idempotency_when_input_long_returns_bounded_key() -> None:

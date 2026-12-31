@@ -3,7 +3,7 @@ from __future__ import annotations
 from datetime import timedelta
 from pathlib import Path
 
-from iopp_http.state.bookmarks import BookmarkMode, BookmarkStore
+from iopp_py.state.bookmarks import BookmarkMode, BookmarkStore
 
 
 def test_backfill_incremental_isolation_with_concurrent_jobs_keeps_separate_bookmarks(

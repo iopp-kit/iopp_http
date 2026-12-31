@@ -3,7 +3,7 @@ from __future__ import annotations
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
 
-from iopp_http.state.bookmarks import BookmarkMode, BookmarkStore
+from iopp_py.state.bookmarks import BookmarkMode, BookmarkStore
 
 
 def test_overlap_timeline_with_overlap_window_loads_safe_lower_bound(tmp_path: Path) -> None:

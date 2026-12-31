@@ -4,7 +4,7 @@ from collections.abc import Callable, Iterator
 from pathlib import Path
 
 import pytest
-from iopp_http.state.outbox import OutboxStore
+from iopp_py.state.outbox import OutboxStore
 from sqlalchemy.engine import Engine
 
 from tests.integration.store_factory import outbox_store_for_test

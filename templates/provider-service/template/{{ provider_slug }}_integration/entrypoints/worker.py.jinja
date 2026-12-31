@@ -14,7 +14,7 @@ def run_inbox_once(*, container: Container | None = None, limit: int = 50) -> in
 {% if 'event_bus' in receive_mechanisms %}
 # event_bus receive (feature **017**): long-running consumers call shared inbox helpers from a worker
 # process — not an HTTP view. Wire event_bus intake in the host management command and document
-# replay/lease semantics per packages/iopp_http/docs/receive-channels.md and django-receive-bridges.md
+# replay/lease semantics per packages/iopp_py/docs/receive-channels.md and django-receive-bridges.md
 # (feature **019** keeps HTTP limited to file-drop upload bridge).
 {% endif %}
 {% endif %}

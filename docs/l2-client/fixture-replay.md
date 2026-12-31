@@ -37,7 +37,7 @@ Wrap retry-heavy tests with `enable_fast_retries()` to keep retry attempts and
 budget checks while forcing retry delays to zero:
 
 ```python
-from iopp_http.testing import enable_fast_retries
+from iopp_py.testing import enable_fast_retries
 
 with enable_fast_retries():
     result = run_with_retry_sync(...)

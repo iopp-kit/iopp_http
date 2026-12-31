@@ -11,7 +11,7 @@ def handle_webhook(*, raw_body: bytes, delivery_id: str, container: Container | 
 
 
 {% if 'file_drop' in receive_mechanisms %}
-# Alternate receive (file-drop): build envelopes with iopp_http.receive.channels file-drop helpers
+# Alternate receive (file-drop): build envelopes with iopp_py.receive.channels file-drop helpers
 # (feature **017**) in the host worker; HTTP upload bridge lives in iopp_django (feature **019**).
 {% endif %}
 {% else %}

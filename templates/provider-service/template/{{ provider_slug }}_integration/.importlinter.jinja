@@ -131,7 +131,7 @@ forbidden_modules =
 {% endif %}
 
 [importlinter:contract:httpx_single_site]
-name = Only iopp_http.transport may import httpx2
+name = Only iopp_py.transport may import httpx2
 type = forbidden
 source_modules =
     {{ provider_slug }}_integration

@@ -1,6 +1,6 @@
 # Lifecycle controls
 
-The shared `iopp_http.lifecycle` module is the single typed runtime surface for provider lifecycle
+The shared `iopp_py.lifecycle` module is the single typed runtime surface for provider lifecycle
 metadata, direction gating, and migrating-provider contract inputs.
 
 ## What providers declare
@@ -9,7 +9,7 @@ Each generated or hand-written provider `manifest.py` should export one validate
 `ProviderManifest` value:
 
 ```python
-from iopp_http.lifecycle import Direction, Lifecycle, ProviderManifest
+from iopp_py.lifecycle import Direction, Lifecycle, ProviderManifest
 
 MANIFEST = ProviderManifest(
     provider_name="example",
@@ -28,7 +28,7 @@ when a consumer still expects them.
   - unknown lifecycle values
   - unknown direction values
   - duplicate direction declarations
-- `iopp_http.lifecycle` stays provider-agnostic and does not import provider DTOs, services, or
+- `iopp_py.lifecycle` stays provider-agnostic and does not import provider DTOs, services, or
   framework-specific flag implementations.
 
 ## Runtime gating

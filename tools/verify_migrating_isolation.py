@@ -16,7 +16,7 @@ from pathlib import Path
 _KIT_ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(_KIT_ROOT / "src"))
 
-from iopp_http.lifecycle import ProviderManifest, lifecycle_contract_input  # noqa: E402
+from iopp_py.lifecycle import ProviderManifest, lifecycle_contract_input  # noqa: E402
 
 
 def _load_manifest(integration_root: Path) -> ProviderManifest:

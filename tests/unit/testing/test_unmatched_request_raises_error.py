@@ -4,10 +4,10 @@ import json
 from pathlib import Path
 
 import pytest
-from iopp_http.testing import load_fixture_catalog
-from iopp_http.testing.replay import ReplaySession, UnmatchedRequestError
+from iopp_py.testing import load_fixture_catalog
+from iopp_py.testing.replay import ReplaySession, UnmatchedRequestError
 
-from iopp_http.transport.httpx_shim import URL, Request
+from iopp_py.transport.httpx_shim import URL, Request
 
 
 def test_unmatched_request_raises_error_with_unknown_path_raises_exception(tmp_path: Path) -> None:

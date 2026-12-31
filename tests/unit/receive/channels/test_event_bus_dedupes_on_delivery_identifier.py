@@ -2,13 +2,13 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from iopp_http.receive.channels import (
+from iopp_py.receive.channels import (
     EventBusDescriptor,
     IntakePutAccepted,
     build_event_bus_envelope,
     put_intake_envelope,
 )
-from iopp_http.state.inbox.store import InboxProcessingState, InboxStore, PutStatus
+from iopp_py.state.inbox.store import InboxProcessingState, InboxStore, PutStatus
 
 
 def test_event_bus_when_delivery_id_repeated_flags_duplicate(tmp_path: Path) -> None:

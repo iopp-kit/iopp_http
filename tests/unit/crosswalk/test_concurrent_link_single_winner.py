@@ -3,8 +3,8 @@ from __future__ import annotations
 from concurrent.futures import ThreadPoolExecutor
 from uuid import uuid4
 
-from iopp_http.crosswalk.models import MatchMethod
-from iopp_http.crosswalk.store import SqlCrosswalkStore
+from iopp_py.crosswalk.models import MatchMethod
+from iopp_py.crosswalk.store import SqlCrosswalkStore
 
 
 def test_concurrent_link_single_winner_with_parallel_push_creates_one_row() -> None:

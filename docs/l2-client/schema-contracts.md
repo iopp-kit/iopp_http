@@ -1,6 +1,6 @@
 # Schema contracts (006)
 
-Kit bases in `iopp_http.models` separate tolerant provider DTOs from strict internal models.
+Kit bases in `iopp_py.models` separate tolerant provider DTOs from strict internal models.
 
 ## Provider layer (`api/client/models/`)
 

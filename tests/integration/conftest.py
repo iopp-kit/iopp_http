@@ -6,7 +6,7 @@ from collections.abc import Callable, Iterator
 import pytest
 from sqlalchemy.engine import Engine
 
-from iopp_http._persistence import Base
+from iopp_py._persistence import Base
 
 
 @pytest.fixture

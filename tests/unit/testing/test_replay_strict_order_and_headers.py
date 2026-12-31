@@ -3,10 +3,10 @@ from __future__ import annotations
 from pathlib import Path
 
 import pytest
-from iopp_http.testing.fixtures import FixtureCatalog, FixtureRecord
-from iopp_http.testing.replay import ReplaySession, UnmatchedRequestError
+from iopp_py.testing.fixtures import FixtureCatalog, FixtureRecord
+from iopp_py.testing.replay import ReplaySession, UnmatchedRequestError
 
-from iopp_http.transport.httpx_shim import URL, Request
+from iopp_py.transport.httpx_shim import URL, Request
 
 
 def test_replay_strict_order_with_sequence_returns_ordered_fixtures() -> None:

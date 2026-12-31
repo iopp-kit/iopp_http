@@ -2,7 +2,7 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from iopp_http.receive.channels import (
+from iopp_py.receive.channels import (
     FileDropDescriptor,
     FileDropIntakeReady,
     FileDropIntegrityFailure,
@@ -10,7 +10,7 @@ from iopp_http.receive.channels import (
     prepare_file_drop_intake,
     put_intake_envelope,
 )
-from iopp_http.state.inbox.store import InboxRow, InboxStore
+from iopp_py.state.inbox.store import InboxRow, InboxStore
 from sqlalchemy import func, select
 
 

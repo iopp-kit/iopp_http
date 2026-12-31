@@ -3,8 +3,8 @@ from __future__ import annotations
 import io
 
 import structlog
-from iopp_http.observability.context import operation_scope
-from iopp_http.observability.logging import configure_integration_logging
+from iopp_py.observability.context import operation_scope
+from iopp_py.observability.logging import configure_integration_logging
 
 
 def test_correlation_id_on_all_log_lines_with_bound_scope_includes_field() -> None:
@@ -24,7 +24,7 @@ def test_correlation_id_on_all_log_lines_with_bound_scope_includes_field() -> No
         operation="pull.contacts",
         correlation_id="corr-123",
     ):
-        from iopp_http.observability.logging import _merge_operation_context
+        from iopp_py.observability.logging import _merge_operation_context
 
         event = _merge_operation_context(log, "info", {"event": "run"})
         assert event["correlation_id"] == "corr-123"

@@ -3,7 +3,7 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
-from iopp_http.transport import (
+from iopp_py.transport import (
     CursorPaginator,
     LinkHeaderPaginator,
     OffsetPaginator,

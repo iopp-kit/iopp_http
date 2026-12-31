@@ -1,6 +1,6 @@
 # Alternate receive channels
 
-Shared intake contracts for **file drops** and **event_bus** (discrete bus/queue events—not continuous media) on top of the webhook inbox from feature **003**. Webhook HTTP verification stays in `iopp_http.receive.receive`; alternate mechanisms use `iopp_http.receive.channels` and the same durable inbox state (`iopp_http.state.inbox`) dedupe rules.
+Shared intake contracts for **file drops** and **event_bus** (discrete bus/queue events—not continuous media) on top of the webhook inbox from feature **003**. Webhook HTTP verification stays in `iopp_py.receive.receive`; alternate mechanisms use `iopp_py.receive.channels` and the same durable inbox state (`iopp_py.state.inbox`) dedupe rules.
 
 ## Channels
 

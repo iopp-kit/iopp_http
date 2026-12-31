@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from iopp_http.history.adapters import diff_business_fields, is_bookkeeping_only_change
+from iopp_py.history.adapters import diff_business_fields, is_bookkeeping_only_change
 
 
 def test_noop_history_filter_with_bookkeeping_only_delta_returns_empty_diff() -> None:

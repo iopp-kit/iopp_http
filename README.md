@@ -1,12 +1,12 @@
-# iopp_http
+# iopp_py
 
 **I**nbound **|** **O**utbound **&** **P**ull **|** **P**ush — shared Python kit for provider integrations (transport, replication state, direction helpers, scaffold). Start with [docs/purpose.md](docs/purpose.md), then [taxonomy.md](docs/taxonomy.md). Install with [uv](https://docs.astral.sh/uv/).
 
 From the [iopp monorepo](https://github.com/iopp-kit/project) root:
 
 ```bash
-uv sync --package iopp_http --extra dev --extra scaffold
-uv run --package iopp_http pytest -q
+uv sync --package iopp_py --extra dev --extra scaffold
+uv run --package iopp_py pytest -q
 ```
 
 Standalone clone (`iopp-kit/http`):

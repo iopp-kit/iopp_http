@@ -2,14 +2,14 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from iopp_http.receive.channels import (
+from iopp_py.receive.channels import (
     EventBusDescriptor,
     IntakePutAccepted,
     ReceiveChannel,
     build_event_bus_envelope,
     put_intake_envelope,
 )
-from iopp_http.state.inbox.store import InboxStore, PutStatus
+from iopp_py.state.inbox.store import InboxStore, PutStatus
 
 
 def test_channels_when_envelope_put_maps_inbox_fields(tmp_path: Path) -> None:

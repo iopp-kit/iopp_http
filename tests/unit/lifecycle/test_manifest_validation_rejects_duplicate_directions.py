@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 import pytest
-from iopp_http.lifecycle import ProviderManifest
+from iopp_py.lifecycle import ProviderManifest
 from pydantic import ValidationError
 
 

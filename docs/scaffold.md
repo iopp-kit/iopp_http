@@ -2,7 +2,7 @@
 
 Generates a `{provider}_integration/` tree with `api/` + `domain/` layout, `manifest.py`, import-linter contracts, ownership/crosswalk placeholders, and offline-first tests. **By default** (`--composition`, on) the scaffold also emits blueprint §11 composition (`domain/ports.py`, `persistence/`, `container.py`, `entrypoints/`, `settings.py`); use **`--minimal`** for the legacy **005**-only `api/` + `domain/` tree (kit regression baseline).
 The scaffold also includes a provider-local `domain/erasure.py` stub so app composition roots can
-adapt shared `iopp_http.history` erasure hooks without importing provider code into the kit.
+adapt shared `iopp_py.history` erasure hooks without importing provider code into the kit.
 
 ## Quick start
 
@@ -45,7 +45,7 @@ Before removing a migrating integration after cutover:
 Use `python tools/verify_migrating_isolation.py path/to/{provider}_integration` as a stub check that the contract is present.
 
 Generated `manifest.py` exports a validated `MANIFEST: ProviderManifest` value from
-`iopp_http.lifecycle`; see [lifecycle-controls.md](domain/lifecycle-controls.md) for runtime gating,
+`iopp_py.lifecycle`; see [lifecycle-controls.md](domain/lifecycle-controls.md) for runtime gating,
 typed cutover switches, and lifecycle-derived contract inputs.
 
 Scaffolded `{provider}_integration/` packages stay framework-neutral. With the default composition
@@ -54,7 +54,7 @@ profile, stub adapters and `container.py` document where host wiring belongs; se
 replay/rewind, and worker entrypoints belong in the host application via
 [binding.md](../../django/docs/binding.md).
 
-Generated `domain/policy/loader.py` delegates to the shared `iopp_http.policy` loader. Keep
+Generated `domain/policy/loader.py` delegates to the shared `iopp_py.policy` loader. Keep
 provider-specific ownership declarations in `domain/policy/ownership.yaml`; see
 [ownership-policy.md](domain/ownership-policy.md) for the shared rule model, delete modes, and echo
 suppression expectations.

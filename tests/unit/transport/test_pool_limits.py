@@ -3,14 +3,14 @@ from __future__ import annotations
 import threading
 import time
 
-from iopp_http.transport import (
+from iopp_py.transport import (
     BaseIntegrationSettings,
     MockTransport,
     RetryPolicy,
     TransportSettings,
     build_sync_client,
 )
-from iopp_http.transport.httpx_shim import Response
+from iopp_py.transport.httpx_shim import Response
 
 
 class ClientSettings(BaseIntegrationSettings):

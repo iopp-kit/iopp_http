@@ -6,7 +6,7 @@ Import rules are enforced in `.importlinter` (see kit contract `import-contracts
 
 | Layer | May import | Must not import |
 | --- | --- | --- |
-| `domain/` | stdlib, pydantic, other `domain.*` | `api.*`, `iopp_http.transport` |
+| `domain/` | stdlib, pydantic, other `domain.*` | `api.*`, `iopp_py.transport` |
 | `api/inbound/*`, `api/outbound/*` | `api.client`, `api.mapping`, `domain.apply` | `api.client.models` (use mappers + facades) |
 | `api/mapping/` | `api.client.models`, `domain.contracts` | `domain.apply` (mapping is pure translation) |
 
@@ -14,7 +14,7 @@ Import rules are enforced in `.importlinter` (see kit contract `import-contracts
 {% if receive_mechanisms %}
 - **receive** may include webhook HTTP plus optional mechanism subfolders:
 {% if "file_drop" in receive_mechanisms %}
-  - `api/inbound/receive/file_drops/` — batch file intake using `iopp_http.receive.channels` file-drop contracts
+  - `api/inbound/receive/file_drops/` — batch file intake using `iopp_py.receive.channels` file-drop contracts
 {% endif %}
 {% if "event_bus" in receive_mechanisms %}
   - `api/inbound/receive/event_bus/` — bus or queue consumers using event_bus intake envelopes
@@ -23,21 +23,21 @@ Import rules are enforced in `.importlinter` (see kit contract `import-contracts
 {% endif %}
 {% if 'push' in directions and 'serve' in directions %}
 - **push** and **serve** are separate outbound paths: push delivers writes via the outbox; serve
-  exposes provider-initiated reads via `iopp_http.serve` contracts under `api/outbound/serve/`.
+  exposes provider-initiated reads via `iopp_py.serve` contracts under `api/outbound/serve/`.
 {% elif 'serve' in directions %}
-- **serve** exposes provider-initiated reads via `iopp_http.serve` contracts under `api/outbound/serve/`.
+- **serve** exposes provider-initiated reads via `iopp_py.serve` contracts under `api/outbound/serve/`.
 {% endif %}
-- Only `iopp_http.transport` may import `httpx2`; legacy `httpx` is banned.
-- Provider-specific erasure behavior belongs in `domain/erasure.py`; adapt it to `iopp_http.history`
+- Only `iopp_py.transport` may import `httpx2`; legacy `httpx` is banned.
+- Provider-specific erasure behavior belongs in `domain/erasure.py`; adapt it to `iopp_py.history`
   from the composition root instead of importing provider code into shared kit modules.
 {% if lifecycle == "migrating" %}
-- Migrating adapters should call `iopp_http.migration` for read-route selection, parity evidence, and cutover or rollback gates instead of free-form strings or booleans.
+- Migrating adapters should call `iopp_py.migration` for read-route selection, parity evidence, and cutover or rollback gates instead of free-form strings or booleans.
 {% endif %}
 
 ## Testing strategy
 
 1. **Mapper unit tests** — largest suite in `tests/unit/mapping/` (pure `api/mapping/` functions, no I/O).
-2. **Client replay tests** — `iopp_http.testing.mock_transport_from_fixtures` + JSON under `tests/fixtures/<provider>/`.
+2. **Client replay tests** — `iopp_py.testing.mock_transport_from_fixtures` + JSON under `tests/fixtures/<provider>/`.
 3. **Architecture** — `lint-imports` on every change.
 
 Live sandbox tests use pytest marker `sandbox` and are excluded from default CI.

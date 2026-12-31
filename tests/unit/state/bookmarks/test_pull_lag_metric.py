@@ -2,7 +2,7 @@ from __future__ import annotations
 
 from datetime import UTC, datetime, timedelta
 
-from iopp_http.state.bookmarks import Bookmark, BookmarkMode, collect_bookmark_metrics
+from iopp_py.state.bookmarks import Bookmark, BookmarkMode, collect_bookmark_metrics
 
 
 def test_pull_lag_metric_with_uses_last_success_at_reports_result() -> None:

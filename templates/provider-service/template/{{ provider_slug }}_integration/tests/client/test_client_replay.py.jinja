@@ -4,9 +4,9 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from iopp_http.testing.fixtures import load_fixture_catalog
-from iopp_http.testing.replay import mock_transport_from_fixtures
-from iopp_http.transport.httpx_shim import Client
+from iopp_py.testing.fixtures import load_fixture_catalog
+from iopp_py.testing.replay import mock_transport_from_fixtures
+from iopp_py.transport.httpx_shim import Client
 
 from {{ provider_slug }}_integration.api.client.sample_client import fetch_sample
 

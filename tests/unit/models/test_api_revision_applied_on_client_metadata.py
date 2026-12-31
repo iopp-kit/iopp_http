@@ -1,14 +1,14 @@
 from __future__ import annotations
 
-from iopp_http.models.revision import merge_revision_metadata
+from iopp_py.models.revision import merge_revision_metadata
 
-from iopp_http.transport import (
+from iopp_py.transport import (
     BaseIntegrationSettings,
     MockTransport,
     TransportSettings,
     build_sync_client,
 )
-from iopp_http.transport.httpx_shim import Request, Response
+from iopp_py.transport.httpx_shim import Request, Response
 
 
 class VersionedSettings(BaseIntegrationSettings):

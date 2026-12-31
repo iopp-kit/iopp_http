@@ -5,7 +5,7 @@ from pathlib import Path
 
 
 def test_models_kit_imports_with_provider_packages_absent_comply() -> None:
-    models_dir = Path(__file__).resolve().parents[2] / "src" / "iopp_http" / "models"
+    models_dir = Path(__file__).resolve().parents[2] / "src" / "iopp_py" / "models"
     for path in models_dir.glob("*.py"):
         tree = ast.parse(path.read_text(encoding="utf-8"))
         for node in ast.walk(tree):

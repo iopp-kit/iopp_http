@@ -2,8 +2,8 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field
 
-from iopp_http.crosswalk.errors import CrosswalkStorageError
-from iopp_http.crosswalk.outcomes import NotFound
+from iopp_py.crosswalk.errors import CrosswalkStorageError
+from iopp_py.crosswalk.outcomes import NotFound
 from tests.unit.crosswalk.fake_store import InMemoryCrosswalkStore
 
 

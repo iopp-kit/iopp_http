@@ -2,7 +2,7 @@ from __future__ import annotations
 
 from uuid import UUID
 
-from iopp_http.state.outbox import derive_idempotency_key
+from iopp_py.state.outbox import derive_idempotency_key
 
 
 def test_keys_with_idempotency_keys_are_deterministic_from_uuid_only_reports_result() -> None:

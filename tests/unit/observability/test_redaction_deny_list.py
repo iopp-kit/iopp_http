@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from iopp_http.observability.redaction import RedactionPolicy, redact_event_dict
+from iopp_py.observability.redaction import RedactionPolicy, redact_event_dict
 
 
 def test_redaction_deny_list_with_password_key_omits_field() -> None:

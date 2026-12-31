@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from iopp_http.lifecycle import (
+from iopp_py.lifecycle import (
     Direction,
     LifecycleSwitchSnapshot,
     ProviderManifest,

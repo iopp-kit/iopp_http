@@ -2,7 +2,7 @@ from __future__ import annotations
 
 from pydantic import BaseModel
 
-from iopp_http.integration.client import apply_path_params, as_rows, parse_single
+from iopp_py.integration.client import apply_path_params, as_rows, parse_single
 
 
 def test_wire_and_path_when_as_rows_list_and_envelope() -> None:

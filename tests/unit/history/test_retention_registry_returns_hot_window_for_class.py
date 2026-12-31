@@ -1,7 +1,7 @@
 from __future__ import annotations
 
-from iopp_http.history.models import ProtectedFieldMode, RetentionClass
-from iopp_http.history.retention import RetentionRegistry
+from iopp_py.history.models import ProtectedFieldMode, RetentionClass
+from iopp_py.history.retention import RetentionRegistry
 
 
 def test_retention_registry_with_named_class_returns_hot_window() -> None:

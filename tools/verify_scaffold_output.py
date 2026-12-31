@@ -107,7 +107,7 @@ def main() -> int:
         assert (serve_capable / "api/outbound/serve").exists()
         assert (serve_capable / "api/outbound/push").exists()
         serve_readme = (serve_capable / "README.md").read_text(encoding="utf-8")
-        assert "iopp_http.serve" in serve_readme
+        assert "iopp_py.serve" in serve_readme
         _verify_integration(serve_capable)
 
         receive_only = _scaffold(dest, name="recvonly", directions="pull,receive,push")

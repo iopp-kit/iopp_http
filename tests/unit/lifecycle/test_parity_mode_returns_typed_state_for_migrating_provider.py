@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from iopp_http.lifecycle import LifecycleSwitchSnapshot, ParityMode, ProviderManifest, parity_mode
+from iopp_py.lifecycle import LifecycleSwitchSnapshot, ParityMode, ProviderManifest, parity_mode
 
 
 def test_parity_mode_with_default_switches_returns_disabled() -> None:

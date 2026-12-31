@@ -4,12 +4,12 @@ from collections.abc import Callable
 from pathlib import Path
 from typing import Any
 
-from iopp_http.state.inbox import InboxStore
-from iopp_http.state.outbox import OutboxStore
+from iopp_py.state.inbox import InboxStore
+from iopp_py.state.outbox import OutboxStore
 from sqlalchemy import create_engine
 from sqlalchemy.engine import Engine
 
-from iopp_http._persistence import Base
+from iopp_py._persistence import Base
 from tests.persistence_url import persistence_test_url
 
 

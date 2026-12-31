@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from iopp_http.migration import (
+from iopp_py.migration import (
     CutoverSnapshot,
     GateName,
     MigrationPhase,

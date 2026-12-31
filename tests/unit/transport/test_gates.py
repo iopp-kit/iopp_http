@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import pytest
 
-from iopp_http.transport import WriteRefusedError, host_or_disabled_write_gate
+from iopp_py.transport import WriteRefusedError, host_or_disabled_write_gate
 
 
 def test_gates_when_live_host_blocked_raises_refused() -> None:

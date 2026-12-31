@@ -159,7 +159,7 @@ def main(argv: list[str] | None = None) -> int:
     print(f"Scaffolded provider at {out}")
     if args.lifecycle == "migrating":
         print(
-            "Next: wire iopp_http.migration select_read_route(), run_parity(), "
+            "Next: wire iopp_py.migration select_read_route(), run_parity(), "
             "evaluate_cutover(), and evaluate_rollback() from your host adapters."
         )
     return 0

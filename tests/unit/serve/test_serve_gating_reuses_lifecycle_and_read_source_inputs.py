@@ -1,14 +1,14 @@
 from __future__ import annotations
 
-from iopp_http.lifecycle import (
+from iopp_py.lifecycle import (
     Direction,
     LifecycleSwitchSnapshot,
     ProviderManifest,
     ReadSource,
 )
-from iopp_http.migration.phases import MigrationPhase
-from iopp_http.observability.context import OperationContext
-from iopp_http.serve import (
+from iopp_py.migration.phases import MigrationPhase
+from iopp_py.observability.context import OperationContext
+from iopp_py.serve import (
     ServeContinuationPolicy,
     ServeDirectionPolicy,
     ServeRequestScope,

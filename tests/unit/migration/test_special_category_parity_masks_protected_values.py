@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from iopp_http.migration import MigrationPhase, ParityRecordPair, ParityThresholds, run_parity
+from iopp_py.migration import MigrationPhase, ParityRecordPair, ParityThresholds, run_parity
 
 
 def test_special_category_parity_with_sensitive_mismatch_returns_masked_evidence() -> None:
