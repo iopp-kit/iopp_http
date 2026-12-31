@@ -29,14 +29,14 @@ hash/actor sync-state values that should accompany crosswalked records during tw
 
 Wrap push-create link + outbox success in the same `transaction.atomic()` block documented below.
 
-See also [binding.md](../../../iopp_django/docs/binding.md) and
-[`specs/021-django-crosswalk-binding/quickstart.md`](../../../specs/021-django-crosswalk-binding/quickstart.md).
+See also [binding.md](../../../django/docs/binding.md) and
+[`specs/django/021-django-crosswalk-binding/quickstart.md`](../../../specs/django/021-django-crosswalk-binding/quickstart.md).
 
 ## Django binding pattern (shared Alembic table)
 
 When the host database already runs kit Alembic migrations with `iopp_crosswalk`:
 
-1. Run Alembic/SQL migrations that include `iopp_crosswalk` (see `packages/iopp_http/migrations/versions/`).
+1. Run Alembic/SQL migrations that include `iopp_crosswalk` (see `packages/http/migrations/versions/`).
 2. Construct `SqlCrosswalkStore.from_url(settings.DATABASE_URL)` once per process (or inject a shared engine).
 3. In the composition root (worker bootstrap or `container.py`), implement `domain/crosswalk.py` `CrosswalkPort` against injected `CrosswalkStore`.
 4. Wire the store in Django startup (AppConfig `ready()` or task worker bootstrap); do not import Django models from `iopp_http.crosswalk`.

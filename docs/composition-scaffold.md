@@ -45,10 +45,10 @@ Composition providers enforce:
 - `entrypoints/` import wired services via `container` factories only
 - No module imports `iopp_django`
 
-Details: [`specs/024-provider-composition-scaffold/contracts/import-composition-contracts.md`](../../../specs/024-provider-composition-scaffold/contracts/import-composition-contracts.md).
+Details: [`specs/http/024-provider-composition-scaffold/contracts/import-composition-contracts.md`](../../../specs/http/024-provider-composition-scaffold/contracts/import-composition-contracts.md).
 
 ## References
 
 - [scaffold.md](scaffold.md) — CLI flags
 - [binding.md](../../iopp_django/docs/binding.md) — host `container.py` patterns
-- [`specs/024-provider-composition-scaffold/contracts/scaffold-composition-output.md`](../../../specs/024-provider-composition-scaffold/contracts/scaffold-composition-output.md)
+- [`specs/http/024-provider-composition-scaffold/contracts/scaffold-composition-output.md`](../../../specs/http/024-provider-composition-scaffold/contracts/scaffold-composition-output.md)

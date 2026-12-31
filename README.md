@@ -9,7 +9,7 @@ uv sync --package iopp_http --extra dev --extra scaffold
 uv run --package iopp_http pytest -q
 ```
 
-Standalone clone (`iopp-kit/iopp_http`):
+Standalone clone (`iopp-kit/http`):
 
 ```bash
 uv sync --locked --extra dev --extra scaffold
@@ -24,10 +24,10 @@ Documentation: **kit tiers** ([docs/kit-layers.md](docs/kit-layers.md)) vs provi
 
 - [docs/kit-layers.md](docs/kit-layers.md) · [docs/glossary.md](docs/glossary.md) · [docs/taxonomy.md](docs/taxonomy.md)
 - [docs/l1-transport/](docs/l1-transport/) · [docs/l2-client/](docs/l2-client/) · [docs/l3-mapping/](docs/l3-mapping/) · [docs/l4-services/](docs/l4-services/) · [docs/domain/](docs/domain/)
-- [iopp_django adoption](../iopp_django/docs/binding.md) · [specs/code-layout.md](../../specs/code-layout.md#where-api-and-domain-live)
+- [iopp_django adoption](../django/docs/binding.md) · [specs/code-layout.md](../../specs/code-layout.md#where-api-and-domain-live)
 
 The core outbox, inbox, bookmarks, and transport modules are framework-neutral. Django-specific
-bindings live in the sibling `packages/iopp_django/` package; see [binding.md](../iopp_django/docs/binding.md).
+bindings live in the sibling `packages/django/` package; see [binding.md](../django/docs/binding.md).
 
 ## License
 

@@ -11,6 +11,6 @@ Public entry points:
 
 Contracts:
 
-- `specs/001-shared-http-transport/contracts/transport-factory.md`
-- `specs/001-shared-http-transport/contracts/errors.md`
-- `specs/001-shared-http-transport/contracts/pagination.md`
+- `specs/http/001-shared-http-transport/contracts/transport-factory.md`
+- `specs/http/001-shared-http-transport/contracts/errors.md`
+- `specs/http/001-shared-http-transport/contracts/pagination.md`

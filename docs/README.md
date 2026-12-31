@@ -1,6 +1,6 @@
 # Kit documentation
 
-Operator and adoption docs for **`packages/iopp_http`** (shared code for transport through governance mechanisms) and how you implement **vendor-specific** **L1–L4** folders under `api/` and `domain/` in a provider package or Django app with **`iopp_django`**.
+Operator and adoption docs for **`packages/http`** (shared code for transport through governance mechanisms) and how you implement **vendor-specific** **L1–L4** folders under `api/` and `domain/` in a provider package or Django app with **`iopp_django`**.
 
 Read **[purpose.md](purpose.md)** first for why the kit exists, the **IOPP** acronym, and enforced boundaries.
 
@@ -18,4 +18,4 @@ Read **[purpose.md](purpose.md)** first for why the kit exists, the **IOPP** acr
 | [l4-services/](l4-services/) | Provider direction use cases — pull, receive, push, serve |
 | [domain/](domain/) | Provider `domain/` — lifecycle, policy, crosswalk, migration, history |
 
-Django bindings: [`packages/iopp_django/docs/binding.md`](../../iopp_django/docs/binding.md). Workspace layout: [`specs/code-layout.md`](../../../specs/code-layout.md).
+Django bindings: [`packages/django/docs/binding.md`](../../django/docs/binding.md). Workspace layout: [`specs/code-layout.md`](../../../specs/code-layout.md).

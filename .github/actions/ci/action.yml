@@ -3,7 +3,7 @@ description: Install, lint, and pytest for the iopp library package.
 
 inputs:
   package-directory:
-    description: Path to the iopp package root (`.` in a standalone clone, `packages/iopp_http` in the monorepo)
+    description: Path to the iopp package root (`.` in a standalone clone, `packages/http` in the monorepo)
     required: true
   uv-package:
     description: uv workspace package name; omit for a single-package repository

@@ -7,7 +7,7 @@ Public imports stay short (`iopp_http.transport`, `iopp_http.models`, `iopp_http
 ## Physical tree
 
 ```text
-packages/iopp_http/src/iopp_http/
+packages/http/src/iopp_http/
 ├── transport/                    # L1 HTTP (blueprint transport module)
 ├── integration/
 │   ├── governance/
@@ -44,7 +44,7 @@ packages/iopp_http/src/iopp_http/
 
 ## Import order
 
-Enforced by `packages/iopp_http/.importlinter` contract `kit_layers` and [specs/025-kit-layer-regroup/contracts/layer-imports.md](../../../specs/025-kit-layer-regroup/contracts/layer-imports.md).
+Enforced by `packages/http/.importlinter` contract `kit_layers` and [specs/http/025-kit-layer-regroup/contracts/layer-imports.md](../../../specs/http/025-kit-layer-regroup/contracts/layer-imports.md).
 
 **Inbox vs receive:** `iopp_http.state.inbox` = durable state; `iopp_http.receive` = verify and enqueue helpers. State must not import receive or observability.
 

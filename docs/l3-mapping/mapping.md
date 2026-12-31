@@ -59,7 +59,7 @@ from iopp_http.models import map_provider_enum
 stage = map_provider_enum(dto.lifecycle_stage, STAGE_TABLE, default=LifecycleStage.UNKNOWN)
 ```
 
-Contract: unrecognized or empty wire values map to `default` (usually `UNKNOWN`); **do not raise** for unknown codes. Spec: `specs/006-tolerant-schema-contracts/contracts/enum-mapping.md`.
+Contract: unrecognized or empty wire values map to `default` (usually `UNKNOWN`); **do not raise** for unknown codes. Spec: `specs/http/006-tolerant-schema-contracts/contracts/enum-mapping.md`.
 
 ## Errors: `MappingError` vs `ValidationError`
 
@@ -83,7 +83,7 @@ DTO/base rules: [schema-contracts.md](../l2-client/schema-contracts.md).
 
 ## References
 
-- `specs/006-tolerant-schema-contracts/contracts/enum-mapping.md`
-- `specs/005-provider-integration-scaffold/contracts/import-contracts.md` — `services_no_dtos`
+- `specs/http/006-tolerant-schema-contracts/contracts/enum-mapping.md`
+- `specs/http/005-provider-integration-scaffold/contracts/import-contracts.md` — `services_no_dtos`
 - [ownership-policy.md](../domain/ownership-policy.md) — field rules after mapping
 - [scaffold.md](../scaffold.md) — generated tree and offline pytest layout

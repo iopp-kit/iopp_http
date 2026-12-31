@@ -1,6 +1,6 @@
 # iopp tests
 
-Run from `packages/iopp_http/`:
+Run from `packages/http/`:
 
 ```bash
 pytest -q

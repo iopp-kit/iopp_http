@@ -38,7 +38,7 @@ def main() -> None:
     uv_package = os.environ.get("UV_PACKAGE", "")
     if not package_directory:
         if (workspace / "packages" / "iopp_http").is_dir():
-            package_directory = "packages/iopp_http"
+            package_directory = "packages/http"
             uv_package = uv_package or "iopp-http"
         else:
             package_directory = "."

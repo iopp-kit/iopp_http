@@ -71,11 +71,11 @@ Holds internal contracts, `apply/`, ownership policy inputs, sync state, crosswa
 
 **Hard rule:** `domain/` **must not** import `api.*` or `iopp_http.transport` (generated scaffolds forbid `iopp` from `domain/` entirely so transport cannot leak in via another submodule). Downstream application code consumes **internal models and events**, not provider DTOs.
 
-Enforcement: `.importlinter` on the provider package — see [import-contracts.md](../../../specs/005-provider-integration-scaffold/contracts/import-contracts.md).
+Enforcement: `.importlinter` on the provider package — see [import-contracts.md](../../../specs/http/005-provider-integration-scaffold/contracts/import-contracts.md).
 
 ## Kit internal boundaries
 
-Kit code obeys contract `kit_layers` in `packages/iopp_http/.importlinter`. Summary: [layer-imports.md](../../../specs/025-kit-layer-regroup/contracts/layer-imports.md).
+Kit code obeys contract `kit_layers` in `packages/http/.importlinter`. Summary: [layer-imports.md](../../../specs/http/025-kit-layer-regroup/contracts/layer-imports.md).
 
 High-signal splits:
 
@@ -126,5 +126,5 @@ Two-way sync requires explicit field **ownership**; naive timestamp last-writer-
 | [domain/README.md](domain/README.md) | Provider `domain/` adoption |
 | [l1-transport/](l1-transport/) … [l4-services/](l4-services/) | Provider layer guides |
 | [composition-scaffold.md](composition-scaffold.md) | Ports and `iopp_django` wiring |
-| [../../iopp_django/docs/binding.md](../../iopp_django/docs/binding.md) | Django adapters |
+| [../../django/docs/binding.md](../../django/docs/binding.md) | Django adapters |
 | [../../../specs/code-layout.md](../../../specs/code-layout.md) | Workspace and scaffold paths |

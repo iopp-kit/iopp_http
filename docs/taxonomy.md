@@ -38,7 +38,7 @@ Blueprint layers map to folders in each `{provider}_integration/` tree:
 
 Matching adoption docs: [l1-transport/](l1-transport/) through [l4-services/](l4-services/) and [domain/](domain/).
 
-Import boundaries are enforced in `.importlinter`; see generated `ARCHITECTURE.md` and `specs/005-provider-integration-scaffold/contracts/import-contracts.md`.
+Import boundaries are enforced in `.importlinter`; see generated `ARCHITECTURE.md` and `specs/http/005-provider-integration-scaffold/contracts/import-contracts.md`.
 
 ## Direction taxonomy
 
@@ -104,7 +104,7 @@ Kit enum `IntegrationErrorKind` (`iopp_http.transport.errors`). Provider clients
 
 Mapping errors raised from mappers (payload cannot become domain) are provider-layer concerns; classify them before they cross into `domain/`. Outbox relay stores failure kind in `last_error_kind` for alerting.
 
-Contract detail: `specs/001-shared-http-transport/contracts/errors.md`.
+Contract detail: `specs/http/001-shared-http-transport/contracts/errors.md`.
 
 ## Observability labels
 

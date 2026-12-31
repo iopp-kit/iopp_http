@@ -111,4 +111,4 @@ commands.
 - [serve-bridges.md](../../../iopp_django/docs/serve-bridges.md) — **023** Django HTTP serve view factory on `iopp_django.serve`
 - [lifecycle-controls.md](../domain/lifecycle-controls.md) — direction gating and switch snapshots
 - [migration-cutover.md](../domain/migration-cutover.md) — read-source routing for migrating serve reads
-- `specs/016-outbound-serve-support/contracts/` — normative serve-surface, cursor, and gating contracts
+- `specs/http/016-outbound-serve-support/contracts/` — normative serve-surface, cursor, and gating contracts

@@ -51,7 +51,7 @@ with enable_fast_retries():
 
 ## Reference
 
-See `packages/iopp_http/tests/fixtures/reference_provider/` for:
+See `packages/http/tests/fixtures/reference_provider/` for:
 
 - `index.json` enabling ordered replay
 - `items/get_item.json` for a single resource fetch

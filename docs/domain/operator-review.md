@@ -7,7 +7,7 @@ Related kit docs:
 
 - [migration-cutover.md](migration-cutover.md) — **012** parity runners and cutover evaluators
 - [ownership-policy.md](ownership-policy.md) — **011** conflict outcomes surfaced in the conflict queue
-- [binding.md](../../../iopp_django/docs/binding.md) — **014** queue admin patterns and navigation helpers
+- [binding.md](../../../django/docs/binding.md) — **014** queue admin patterns and navigation helpers
 - [observability-runbook.md](../l1-transport/observability-runbook.md) — **007** correlation context on admin actions
 
 ## Adopt abstract models
@@ -94,7 +94,7 @@ Map operator and read-only reviewer groups in the host project.
 
 ## Validation
 
-From `packages/iopp_django/`:
+From `packages/django/`:
 
 ```bash
 pip install -e ../iopp

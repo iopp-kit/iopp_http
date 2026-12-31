@@ -10,7 +10,7 @@ only on runtime facade wiring in `iopp_http.__init__`.
 
 ## Quick start
 
-From this package root (`iopp-kit/iopp_http` or `packages/iopp_http` in the monorepo):
+From this package root (`iopp-kit/http` or `packages/http` in the monorepo):
 
 ```bash
 uv sync --extra dev --extra scaffold
@@ -56,7 +56,7 @@ Scaffolded `{provider}_integration/` packages stay framework-neutral. With the d
 profile, stub adapters and `container.py` document where host wiring belongs; see
 [composition-scaffold.md](composition-scaffold.md). Django persistence, webhook views, admin
 replay/rewind, and worker entrypoints belong in the host application via
-[binding.md](../../iopp_django/docs/binding.md).
+[binding.md](../../django/docs/binding.md).
 
 Generated `domain/policy/loader.py` delegates to the shared `iopp_http.policy` loader. Keep
 provider-specific ownership declarations in `domain/policy/ownership.yaml`; see
@@ -66,7 +66,7 @@ suppression expectations.
 ## Kit regression tests
 
 ```bash
-cd packages/iopp_http
+cd packages/http
 pytest tests/scaffold -q
 ```
 
@@ -81,7 +81,7 @@ pytest tests/scaffold -q
 - [domain/migration-cutover.md](domain/migration-cutover.md) — shared parity, cutover, rollback, and typed read-route contracts for migrating providers
 - [domain/ownership-policy.md](domain/ownership-policy.md) — shared ownership loader, field evaluation, delete modes, and echo suppression
 - [glossary.md](glossary.md) and [taxonomy.md](taxonomy.md) — naming and layout rules the template enforces
-- `specs/005-provider-integration-scaffold/contracts/scaffold-output.md`
-- `specs/005-provider-integration-scaffold/contracts/import-contracts.md`
+- `specs/http/005-provider-integration-scaffold/contracts/scaffold-output.md`
+- `specs/http/005-provider-integration-scaffold/contracts/import-contracts.md`
 - [composition-scaffold.md](composition-scaffold.md) — port → `iopp_django` mapping (**024**)
-- `specs/024-provider-composition-scaffold/contracts/scaffold-composition-output.md`
+- `specs/http/024-provider-composition-scaffold/contracts/scaffold-composition-output.md`
